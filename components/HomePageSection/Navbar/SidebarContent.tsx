@@ -11,6 +11,9 @@ import {
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { ThemeToggle } from "./ThemeToggle"
+import { Button } from "@/components/ui/button"
+import { useSession } from "@/lib/auth-client"
+import Image from "next/image"
 
 const sidebarLinks = [
   {
@@ -32,6 +35,9 @@ const sidebarLinks = [
 
 export function SidebarContent() {
   const pathname = usePathname()
+  const { data: session } = useSession()
+
+  const user = session?.user
 
   return (
     <div className="flex h-full flex-col px-6 pt-16 pb-6">
@@ -69,28 +75,45 @@ export function SidebarContent() {
       </nav>
 
       <div className="mt-auto">
-        <div className="mb-5 flex items-center gap-3 rounded-2xl border border-[var(--color-divider)] p-3">
-          {/* TODO: Replace demo profile with authenticated user data. */}
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-surface-elevated)] text-[var(--color-text-muted)]">
-            <UserRound size={19} />
+        {user ? (
+          <div>
+            <div className="mb-5 flex items-center gap-3 rounded-2xl border border-[var(--color-divider)] p-3">
+              {/* TODO: Replace demo profile with authenticated user data. */}
+              <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-surface-elevated)] text-[var(--color-text-muted)]">
+                {user.image ? (
+                  <Image
+                    src={user.image || ''}
+                    alt="Profile image"
+                    fill
+                    className="absolute object-cover"
+                  />
+                ) : (
+                  <UserRound size={18} />
+                )}
+              </div>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold">{user.name}</p>
+                <p className="truncate text-xs text-[var(--color-text-muted)]">
+                  {user.email}
+                </p>
+                <p className="mt-0.5 text-[10px] tracking-wider text-[var(--color-primary)] uppercase">
+                  {user.role}
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/profile"
+              className="mb-4 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[var(--color-text-muted)] transition hover:bg-[var(--color-surface-elevated)] hover:text-[var(--color-ink)]"
+            >
+              <UserRound size={18} />
+              Manage Profile
+            </Link>
           </div>
-          <div className="min-w-0">
-            <p className="truncate text-sm font-semibold">Demo User</p>
-            <p className="truncate text-xs text-[var(--color-text-muted)]">
-              hello@pizzahub.com
-            </p>
-            <p className="mt-0.5 text-[10px] tracking-wider text-[var(--color-primary)] uppercase">
-              Customer
-            </p>
-          </div>
-        </div>
-        <Link
-          href="/profile"
-          className="mb-4 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[var(--color-text-muted)] transition hover:bg-[var(--color-surface-elevated)] hover:text-[var(--color-ink)]"
-        >
-          <UserRound size={18} />
-          Manage Profile
-        </Link>
+        ) : (
+          <Button className="bg-primary text-bg hover:bg-primary/90 w-full">
+            Login
+          </Button>
+        )}
         <div className="flex items-center justify-between border-t border-[var(--color-divider)] pt-5">
           <div>
             <p className="text-sm font-semibold">Appearance</p>

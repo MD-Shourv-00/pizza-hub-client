@@ -8,6 +8,7 @@ import { useSelectedCategory } from "@/components/providers/CategoryProvider";
 import { pizzaCategories } from "@/StaticsData/HomePageData/categories";
 import { featuredMenuItems } from "@/StaticsData/HomePageData/featured-menu";
 import { PizzaCard } from "@/components/HomePageSection/FeaturedMenu/PizzaCard";
+import GoBackHomeBtn from "@/components/goBackhomeBtn";
 
 const visibleItems = featuredMenuItems.filter((item) => item.approved && item.active).slice(0, 6);
 
@@ -18,11 +19,7 @@ export default function MenuPage() {
   return (
     <main className="min-h-screen bg-[var(--color-bg)] px-6 pt-15 pb-20 max-sm:px-4">
       <div className="max-w-container container mx-auto">
-        <Button asChild variant="ghost" className="mb-8">
-          <Link href="/">
-            <ArrowLeft size={16} /> Back to home
-          </Link>
-        </Button>
+        <GoBackHomeBtn />
         <p className="font-label text-[10px] tracking-[0.2em] text-[var(--color-primary)]">
           PIZZAHUB MENU
         </p>
@@ -56,7 +53,7 @@ export default function MenuPage() {
         </div>
 
         {/* show pizza items */}
-        <div className="grid grid-cols-3 mt-12 gap-6 max-lg:grid-cols-2 max-md:gap-4 max-sm:grid-cols-1">
+        <div className="mt-12 grid grid-cols-3 gap-6 max-lg:grid-cols-2 max-md:gap-4 max-sm:grid-cols-1">
           {visibleItems.map((item, index) => (
             <motion.div
               key={item.id}

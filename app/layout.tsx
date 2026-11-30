@@ -43,7 +43,7 @@ export default function RootLayout({
       <body>
         <ThemeProvider>
           <CategoryProvider>{children}</CategoryProvider>
-          <Toaster />
+          <Toaster position="top-right" />
         </ThemeProvider>
       </body>
     </html>

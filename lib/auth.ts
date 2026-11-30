@@ -1,0 +1,43 @@
+import { betterAuth } from "better-auth";
+import { MongoClient } from "mongodb";
+import { mongodbAdapter } from "@better-auth/mongo-adapter";
+
+const client = new MongoClient(process.env.MONGODB_CONNECTION_URI as string);
+const db = client.db("user");
+
+export const auth = betterAuth({
+    emailAndPassword: {
+        enabled: true,
+    },
+    database: mongodbAdapter(db, {
+        client,
+    }),
+    user: {
+        additionalFields: {
+            role: {
+                type: "string",
+                input: false,
+                required: true,
+                defaultValue: "customer"
+            },
+            subscription: {
+                type: "string",
+                input: false,
+                required: false,
+                defaultValue: "free"
+            },
+            isBlocked: {
+                type: "boolean",
+                input: false,
+                required: false,
+                defaultValue: false,
+            },
+            expireDate: {
+                type: "string",
+                input: false,
+                required: false,
+                defaultValue: null
+            }
+        }
+    }
+});
