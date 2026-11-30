@@ -37,7 +37,7 @@ export function Navbar() {
       <div className="container mx-auto flex h-[76px] max-w-container items-center justify-between px-6 max-md:h-[68px] max-sm:px-4">
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" aria-label="Open navigation sidebar">
+            <Button variant="ghost" size="icon" aria-label="Open navigation sidebar" className={`${scrolled ? "" : "text-white/60 hover:bg-white/30"}`}>
               <MenuIcon size={22} />
             </Button>
           </SheetTrigger>
@@ -57,7 +57,8 @@ export function Navbar() {
                   "relative py-2 text-sm font-semibold transition-colors after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-left after:transition-transform",
                   active
                     ? "text-[var(--color-ink)] after:scale-x-100 after:bg-current"
-                    : "text-[var(--color-link,var(--color-text-muted))] after:scale-x-0 after:bg-current hover:text-[var(--color-ink)]"
+                    : "text-[var(--color-link,var(--color-text-muted))] after:scale-x-0 after:bg-current hover:text-[var(--color-ink)]",
+                    scrolled? " " : "text-white/60 hover:text-white"
                 )}
               >
                 {link.label}
