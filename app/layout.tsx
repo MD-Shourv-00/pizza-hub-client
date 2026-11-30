@@ -1,15 +1,38 @@
-import { Geist, Geist_Mono } from "next/font/google"
-
+import localFont from "next/font/local"
+import { ThemeProvider } from "@/components/providers/theme-provider"
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils"
 import { Toaster } from "react-hot-toast"
+import { CategoryProvider } from "@/components/providers/CategoryProvider"
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
+const bricolage = localFont({
+  src: "./fonts/bricolage-grotesque-latin-wght-normal.woff2",
+  variable: "--font-bricolage",
+  weight: "200 800",
+  display: "swap",
+})
 
-const fontMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
+const instrument = localFont({
+  src: "./fonts/instrument-sans-latin-wght-normal.woff2",
+  variable: "--font-instrument",
+  weight: "400 700",
+  display: "swap",
+})
+
+const dmMono = localFont({
+  src: [
+    {
+      path: "./fonts/dm-mono-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/dm-mono-latin-500-normal.woff2",
+      weight: "500",
+      style: "normal",
+    },
+  ],
+  variable: "--font-dm-mono",
+  display: "swap",
 })
 
 export default function RootLayout({
@@ -21,16 +44,11 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn(
-        "antialiased",
-        fontMono.variable,
-        "font-sans",
-        geist.variable
-      )}
+      className={`${bricolage.variable} ${instrument.variable} ${dmMono.variable}`}
     >
       <body>
         <ThemeProvider>
-          {children}
+          <CategoryProvider>{children}</CategoryProvider>
           <Toaster />
         </ThemeProvider>
       </body>

@@ -4,3 +4,78 @@
 
 @custom-variant dark (&:is(.dark *));
 
+:root {
+    /* ---------- Colors (Light Theme) ---------- */
+    --color-primary: #C94732;
+    --color-dark: #241c17;
+    --color-bg: #F4F5EC;
+    --color-card: #FFFFFF;
+    --color-surface-elevated: #EAECE0;
+    --color-dark-surface: #241c17;
+    --color-ink: #141810;
+    --color-highlight: #C94732;
+    --color-text-muted: #565A48;
+    --color-text-on-primary: #212615;
+    --color-text-on-dark: #C3C9A8;
+    --color-cream: #fffaf4;
+    --color-pure-white: #FFFFFF;
+    --color-divider: rgba(20, 24, 16, 0.12);
+    --color-border-dark: rgba(244, 245, 236, 0.14);
+    --color-placeholder-border: #f4f5ec;
+    --color-link: #565A48;
+
+    /* ---------- Fonts ---------- */
+    --font-heading: var(--font-bricolage), system-ui, sans-serif;
+    --font-body: var(--font-instrument), system-ui, sans-serif;
+    --font-label: var(--font-dm-mono), ui-monospace, monospace;
+
+    /* ---------- Layout ---------- */
+    --container-max: 1200px;
+    --section-space: 6.5rem;
+    --radius-card: 1.25rem;
+}
+
+.dark {
+    --color-primary: #E16A51;
+    --color-dark: #17120f;
+    --color-bg: #171815;
+    --color-card: #22241f;
+    --color-surface-elevated: #2c3028;
+    --color-dark-surface: #17120f;
+    --color-ink: #F4F5EC;
+    --color-highlight: #E16A51;
+    --color-text-muted: #B5B9A8;
+    --color-text-on-primary: #211710;
+    --color-text-on-dark: #D2D8BD;
+    --color-cream: #fffaf4;
+    --color-pure-white: #FFFFFF;
+    --color-divider: rgba(244, 245, 236, 0.12);
+    --color-border-dark: rgba(244, 245, 236, 0.14);
+    --color-placeholder-border: rgba(244, 245, 236, 0.18);
+    --color-link: #B5B9A8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+    background: var(--color-primary);
+    color: var(--color-text-on-primary);
+}

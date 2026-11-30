@@ -1,0 +1,79 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ChefHat, House, UserRound, UtensilsCrossed } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { ThemeToggle } from "./ThemeToggle";
+
+const sidebarLinks = [
+  { label: "Home", href: "/", icon: House },
+  { label: "Menu", href: "/menu", icon: UtensilsCrossed },
+];
+
+export function SidebarContent() {
+  const pathname = usePathname();
+
+  return (
+    <div className="flex h-full flex-col px-6 pb-6 pt-16">
+      <div className="mb-10 flex items-center gap-3">
+        <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--color-primary)] text-[var(--color-text-on-primary)]">
+          <ChefHat size={22} />
+        </div>
+        <div>
+          <p className="font-heading text-xl font-bold">PizzaHub</p>
+          <p className="text-xs text-[var(--color-text-muted)]">A better slice starts here</p>
+        </div>
+      </div>
+
+      <nav className="space-y-2" aria-label="Sidebar navigation">
+        {sidebarLinks.map(({ label, href, icon: Icon }) => {
+          const active = pathname === href;
+          return (
+            <Link
+              key={href}
+              href={href}
+              className={cn(
+                "flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition",
+                active
+                  ? "bg-[var(--color-surface-elevated)] text-[var(--color-primary)]"
+                  : "text-[var(--color-text-muted)] hover:bg-[var(--color-surface-elevated)] hover:text-[var(--color-ink)]"
+              )}
+            >
+              <Icon size={18} />
+              {label}
+            </Link>
+          );
+        })}
+      </nav>
+
+      <div className="mt-auto">
+        <div className="mb-5 flex items-center gap-3 rounded-2xl border border-[var(--color-divider)] p-3">
+          {/* TODO: Replace demo profile with authenticated user data. */}
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-surface-elevated)] text-[var(--color-text-muted)]">
+            <UserRound size={19} />
+          </div>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold">Demo User</p>
+            <p className="truncate text-xs text-[var(--color-text-muted)]">hello@pizzahub.com</p>
+            <p className="mt-0.5 text-[10px] uppercase tracking-wider text-[var(--color-primary)]">Customer</p>
+          </div>
+        </div>
+        <Link
+          href="/profile"
+          className="mb-4 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[var(--color-text-muted)] transition hover:bg-[var(--color-surface-elevated)] hover:text-[var(--color-ink)]"
+        >
+          <UserRound size={18} />
+          Manage Profile
+        </Link>
+        <div className="flex items-center justify-between border-t border-[var(--color-divider)] pt-5">
+          <div>
+            <p className="text-sm font-semibold">Appearance</p>
+            <p className="text-xs text-[var(--color-text-muted)]">Switch theme</p>
+          </div>
+          <ThemeToggle />
+        </div>
+      </div>
+    </div>
+  );
+}
