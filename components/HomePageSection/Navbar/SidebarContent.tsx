@@ -82,7 +82,7 @@ export function SidebarContent() {
               <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-surface-elevated)] text-[var(--color-text-muted)]">
                 {user.image ? (
                   <Image
-                    src={user.image || ''}
+                    src={user.image || ""}
                     alt="Profile image"
                     fill
                     className="absolute object-cover"
@@ -110,9 +110,12 @@ export function SidebarContent() {
             </Link>
           </div>
         ) : (
-          <Button className="bg-primary text-bg hover:bg-primary/90 w-full">
-            Login
-          </Button>
+          <Link href={"/login"}>
+            {" "}
+            <Button className="hover:bg-dark hover:text-text-on-dark mb-5 w-full cursor-pointer bg-[var(--color-primary)] text-[var(--color-bg)] transition-colors">
+              Login
+            </Button>
+          </Link>
         )}
         <div className="flex items-center justify-between border-t border-[var(--color-divider)] pt-5">
           <div>

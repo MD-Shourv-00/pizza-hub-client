@@ -15,7 +15,12 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { useSession } from "@/lib/auth-client"
+import { signOut, useSession } from "@/lib/auth-client"
+import GoBackHomeBtn from "@/components/goBackhomeBtn"
+import EditProfileDialog from "./EditProfileDialog"
+import { redirect } from "next/navigation"
+import toast from "react-hot-toast"
+import { useEffect } from "react"
 
 
 export default function ProfilePage() {
@@ -25,6 +30,13 @@ export default function ProfilePage() {
   const isVendor = user?.role === "vendor"
   // const isPremium = user?.subscription === "premium"
 
+  async function handleSignOUt() {
+
+    await signOut();
+    toast.success("You sign out your account!");
+    redirect("/")
+  }
+
   return (
     <main
       className="min-h-screen px-4 py-10 md:px-8"
@@ -33,14 +45,7 @@ export default function ProfilePage() {
       <div className="mx-auto max-w-4xl space-y-8">
         {/* Header */}
         <div className="space-y-2">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-sm transition-opacity hover:opacity-70"
-            style={{ color: "var(--color-text-muted)" }}
-          >
-            <ArrowLeft size={16} />
-            Back to Home
-          </Link>
+          <GoBackHomeBtn />
 
           <h1
             className="text-3xl font-bold tracking-tight md:text-4xl"
@@ -65,14 +70,7 @@ export default function ProfilePage() {
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4">
               <Avatar className="size-20 border-2">
-                {user?.image ? (
-                  <AvatarImage
-                    src={user.image || ""}
-                    alt="Profile image"
-                  />
-                ) : (
-                  <UserRound size={18} />
-                )}
+                <AvatarImage src={user?.image || ""} alt="Profile image" />
                 <AvatarFallback
                   className="text-2xl font-bold"
                   style={{
@@ -80,7 +78,7 @@ export default function ProfilePage() {
                     color: "var(--color-primary)",
                   }}
                 >
-                  {user?.name.charAt(0)}
+                  <UserRound size={18} />
                 </AvatarFallback>
               </Avatar>
 
@@ -111,25 +109,19 @@ export default function ProfilePage() {
                 </Badge>
               </div>
             </div>
-
-            <Button
-              asChild
-              className="gap-2"
-              style={{
-                backgroundColor: "var(--color-primary)",
-                color: "var(--color-bg)",
+            {/* dialog open btn */}
+            <EditProfileDialog
+              user={{
+                name: user?.name as string,
+                email: user?.email as string,
+                image: user?.image as string,
               }}
-            >
-              <Link href="/profile/edit">
-                <Pencil size={16} />
-                Edit Profile
-              </Link>
-            </Button>
+            />
           </div>
         </section>
 
         {/* Account Information */}
-        <section className="space-y-4">
+        {/* <section className="space-y-4">
           <h2
             className="text-lg font-semibold"
             style={{ color: "var(--color-ink)" }}
@@ -168,10 +160,10 @@ export default function ProfilePage() {
               value="Active"
             />
           </div>
-        </section>
+        </section> */}
 
         {/* Vendor Subscription */}
-        {isVendor && (
+        {/* {isVendor && (
           <section className="space-y-4">
             <h2
               className="text-lg font-semibold"
@@ -252,7 +244,7 @@ export default function ProfilePage() {
               )}
             </div>
           </section>
-        )}
+        )} */}
 
         {/* Actions */}
         <section
@@ -265,13 +257,13 @@ export default function ProfilePage() {
 
           <Button
             variant="outline"
-            className="gap-2"
+            className="gap-2 cursor-pointer"
             style={{
               borderColor: "var(--color-primary)",
               color: "var(--color-primary)",
             }}
             onClick={() => {
-              // Connect your authentication sign-out function here.
+              handleSignOUt()
             }}
           >
             <LogOut size={16} />
@@ -283,38 +275,38 @@ export default function ProfilePage() {
   )
 }
 
-function InfoItem({
-  icon,
-  label,
-  value,
-}: {
-  icon: React.ReactNode
-  label: string
-  value: string
-}) {
-  return (
-    <div className="flex items-start gap-3">
-      <div
-        className="rounded-lg p-2"
-        style={{
-          backgroundColor: "var(--color-surface)",
-          color: "var(--color-primary)",
-        }}
-      >
-        {icon}
-      </div>
+// function InfoItem({
+//   icon,
+//   label,
+//   value,
+// }: {
+//   icon: React.ReactNode
+//   label: string
+//   value: string
+// }) {
+//   return (
+//     <div className="flex items-start gap-3">
+//       <div
+//         className="rounded-lg p-2"
+//         style={{
+//           backgroundColor: "var(--color-surface)",
+//           color: "var(--color-primary)",
+//         }}
+//       >
+//         {icon}
+//       </div>
 
-      <div className="min-w-0 space-y-1">
-        <p className="text-sm" style={{ color: "var(--color-text-muted)" }}>
-          {label}
-        </p>
-        <p
-          className="font-medium break-words capitalize"
-          style={{ color: "var(--color-ink)" }}
-        >
-          {value}
-        </p>
-      </div>
-    </div>
-  )
-}
+//       <div className="min-w-0 space-y-1">
+//         <p className="text-sm" style={{ color: "var(--color-text-muted)" }}>
+//           {label}
+//         </p>
+//         <p
+//           className="font-medium break-words capitalize"
+//           style={{ color: "var(--color-ink)" }}
+//         >
+//           {value}
+//         </p>
+//       </div>
+//     </div>
+//   )
+// }

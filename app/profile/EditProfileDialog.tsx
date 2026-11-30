@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Pencil, UserRound, Mail, ImagePlus } from "lucide-react"
+import { Pencil, UserRound, Mail } from "lucide-react"
 
 import {
   Dialog,
@@ -46,9 +46,9 @@ export default function EditProfileDialog({ user }: { user: User }) {
 
   return (
     <Dialog>
-      <DialogTrigger asChild>
+      <DialogTrigger>
         <Button
-          className="gap-2"
+          className="gap-2 cursor-pointer"
           style={{
             backgroundColor: "var(--color-primary)",
             color: "var(--color-bg)",
