@@ -1,39 +1,33 @@
-import localFont from "next/font/local"
-import { ThemeProvider } from "@/components/providers/theme-provider"
+import type { Metadata } from "next"
+import { Bricolage_Grotesque, DM_Mono, Instrument_Sans } from "next/font/google"
 import "./globals.css"
-import { Toaster } from "react-hot-toast"
 import { CategoryProvider } from "@/components/providers/CategoryProvider"
+import { ThemeProvider } from "@/components/providers/theme-provider"
+import { Toaster } from "react-hot-toast"
 
-const bricolage = localFont({
-  src: "./fonts/bricolage-grotesque-latin-wght-normal.woff2",
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
   variable: "--font-bricolage",
-  weight: "200 800",
   display: "swap",
 })
 
-const instrument = localFont({
-  src: "./fonts/instrument-sans-latin-wght-normal.woff2",
+const instrument = Instrument_Sans({
+  subsets: ["latin"],
   variable: "--font-instrument",
-  weight: "400 700",
   display: "swap",
 })
 
-const dmMono = localFont({
-  src: [
-    {
-      path: "./fonts/dm-mono-latin-400-normal.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "./fonts/dm-mono-latin-500-normal.woff2",
-      weight: "500",
-      style: "normal",
-    },
-  ],
+const dmMono = DM_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
   variable: "--font-dm-mono",
   display: "swap",
 })
+
+export const metadata: Metadata = {
+  title: "PizzaHub | Find Your Favourite Slice",
+  description: "Discover delicious pizzas and local kitchens with PizzaHub.",
+}
 
 export default function RootLayout({
   children,

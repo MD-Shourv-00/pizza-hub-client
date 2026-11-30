@@ -7,7 +7,7 @@ import { Navbar } from "@/components/HomePageSection/Navbar/Navbar";
 import { WhyChooseUsSection } from "@/components/HomePageSection/WhyChooseUs/WhyChooseUsSection";
 
 
-export function HomePage() {
+export default function HomePage() {
   return (
     <>
       <Navbar />
