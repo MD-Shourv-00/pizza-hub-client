@@ -18,17 +18,17 @@ import Image from "next/image"
 const sidebarLinks = [
   {
     label: "Home",
-    href: "/",
+    hrefLink: "/",
     icon: House,
   },
   {
     label: "Menu",
-    href: "/menu",
+    hrefLink: "/menu",
     icon: UtensilsCrossed,
   },
   {
     label: "Dashboard",
-    href: "/dashboard",
+    hrefLink: "",
     icon: LayoutDashboard,
   },
 ]
@@ -54,12 +54,17 @@ export function SidebarContent() {
       </div>
 
       <nav className="space-y-2" aria-label="Sidebar navigation">
-        {sidebarLinks.map(({ label, href, icon: Icon }) => {
-          const active = pathname === href
+        {sidebarLinks.map(({ label, hrefLink, icon: Icon }) => {
+          if (label === "Dashboard") {
+            hrefLink = `/dashboard/${user?.role}`
+          }
+
+          const active = pathname === hrefLink
+
           return (
             <Link
-              key={href}
-              href={href}
+              key={hrefLink as string}
+              href={hrefLink as string}
               className={cn(
                 "flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition",
                 active
@@ -101,13 +106,6 @@ export function SidebarContent() {
                 </p>
               </div>
             </div>
-            <Link
-              href="/profile"
-              className="mb-4 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[var(--color-text-muted)] transition hover:bg-[var(--color-surface-elevated)] hover:text-[var(--color-ink)]"
-            >
-              <UserRound size={18} />
-              Manage Profile
-            </Link>
           </div>
         ) : (
           <Link href={"/login"}>

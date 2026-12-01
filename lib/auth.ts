@@ -39,5 +39,12 @@ export const auth = betterAuth({
                 defaultValue: null
             }
         }
-    }
+    },
+    session: {
+        disableSessionRefresh: true,
+        cookieCache: {
+            enabled: true,
+            maxAge: 5 * 60, // 5 minutes
+        },
+    },
 });
