@@ -15,19 +15,16 @@ import {
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
 type User = {
   name: string
   email: string
-  image: string
 }
 
 export default function EditProfileDialog({ user }: { user: User }) {
   const [formData, setFormData] = useState({
     name: user.name,
     email: user.email,
-    image: user.image,
   })
 
   const handleChange = (field: keyof User, value: string) => {
@@ -46,17 +43,9 @@ export default function EditProfileDialog({ user }: { user: User }) {
 
   return (
     <Dialog>
-      <DialogTrigger>
-        <Button
-          className="gap-2 cursor-pointer"
-          style={{
-            backgroundColor: "var(--color-primary)",
-            color: "var(--color-bg)",
-          }}
-        >
-          <Pencil size={16} />
-          Edit Profile
-        </Button>
+      <DialogTrigger className="hover:bg-[var(--color-btn-hover)] flex cursor-pointer items-center gap-2 rounded-2xl bg-[var(--color-primary)] px-2 py-3 text-white">
+        <Pencil size={16} />
+        Edit Profile
       </DialogTrigger>
 
       <DialogContent
@@ -76,30 +65,6 @@ export default function EditProfileDialog({ user }: { user: User }) {
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-5">
-          {/* Profile Image */}
-          <div className="flex items-center gap-4">
-            <Avatar className="size-16">
-              <AvatarImage src={formData.image} />
-              <AvatarFallback
-                style={{
-                  backgroundColor: "var(--color-surface)",
-                  color: "var(--color-primary)",
-                }}
-              >
-                {formData.name.charAt(0)}
-              </AvatarFallback>
-            </Avatar>
-
-            <div className="flex-1 space-y-2">
-              <Label>Profile Image URL</Label>
-              <Input
-                value={formData.image}
-                onChange={(e) => handleChange("image", e.target.value)}
-                placeholder="Enter image URL"
-              />
-            </div>
-          </div>
-
           {/* Name */}
           <div className="space-y-2">
             <Label htmlFor="name">Full Name</Label>
@@ -111,10 +76,9 @@ export default function EditProfileDialog({ user }: { user: User }) {
               />
               <Input
                 id="name"
-                value={formData.name}
                 onChange={(e) => handleChange("name", e.target.value)}
                 className="pl-9"
-                placeholder="Your full name"
+                defaultValue={formData.name}
                 required
               />
             </div>
@@ -132,10 +96,9 @@ export default function EditProfileDialog({ user }: { user: User }) {
               <Input
                 id="email"
                 type="email"
-                value={formData.email}
                 onChange={(e) => handleChange("email", e.target.value)}
                 className="pl-9"
-                placeholder="Your email"
+                defaultValue={formData.email}
                 required
               />
             </div>

@@ -20,8 +20,7 @@ import GoBackHomeBtn from "@/components/goBackhomeBtn"
 import EditProfileDialog from "./EditProfileDialog"
 import { redirect } from "next/navigation"
 import toast from "react-hot-toast"
-import { useEffect } from "react"
-
+import Image from "next/image"
 
 export default function ProfilePage() {
   const { data: session } = useSession()
@@ -31,9 +30,8 @@ export default function ProfilePage() {
   // const isPremium = user?.subscription === "premium"
 
   async function handleSignOUt() {
-
-    await signOut();
-    toast.success("You sign out your account!");
+    await signOut()
+    toast.success("You sign out your account!")
     redirect("/")
   }
 
@@ -42,10 +40,12 @@ export default function ProfilePage() {
       className="min-h-screen px-4 py-10 md:px-8"
       style={{ backgroundColor: "var(--color-bg)" }}
     >
-      <div className="mx-auto max-w-4xl space-y-8">
+      <div className="mx-auto mt-30 max-w-4xl space-y-8">
         {/* Header */}
         <div className="space-y-2">
-          <GoBackHomeBtn />
+          <div className="mb-5">
+            <GoBackHomeBtn />
+          </div>
 
           <h1
             className="text-3xl font-bold tracking-tight md:text-4xl"
@@ -53,10 +53,6 @@ export default function ProfilePage() {
           >
             My Profile
           </h1>
-
-          <p style={{ color: "var(--color-text-muted)" }}>
-            Manage your account and personal information.
-          </p>
         </div>
 
         {/* Profile Card */}
@@ -69,17 +65,17 @@ export default function ProfilePage() {
         >
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4">
-              <Avatar className="size-20 border-2">
-                <AvatarImage src={user?.image || ""} alt="Profile image" />
-                <AvatarFallback
-                  className="text-2xl font-bold"
-                  style={{
-                    backgroundColor: "var(--color-surface)",
-                    color: "var(--color-primary)",
-                  }}
-                >
+              <Avatar className="size-20 overflow-hidden">
+                {user?.image ? (
+                  <Image
+                    src={user.image || ""}
+                    alt="Profile image"
+                    fill
+                    className="absolute object-cover"
+                  />
+                ) : (
                   <UserRound size={18} />
-                </AvatarFallback>
+                )}
               </Avatar>
 
               <div className="space-y-2">
@@ -114,7 +110,6 @@ export default function ProfilePage() {
               user={{
                 name: user?.name as string,
                 email: user?.email as string,
-                image: user?.image as string,
               }}
             />
           </div>
@@ -257,7 +252,7 @@ export default function ProfilePage() {
 
           <Button
             variant="outline"
-            className="gap-2 cursor-pointer"
+            className="cursor-pointer gap-2"
             style={{
               borderColor: "var(--color-primary)",
               color: "var(--color-primary)",
