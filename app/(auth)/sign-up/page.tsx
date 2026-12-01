@@ -13,7 +13,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { UtensilsCrossed, Loader2 } from "lucide-react"
+import { Loader2 } from "lucide-react"
 import { signUp } from "@/lib/auth-client"
 import toast from "react-hot-toast"
 import { useRouter } from "next/navigation"
@@ -41,34 +41,35 @@ export default function SignUpPage() {
         image: File
       }
 
+      
       // 2. Validate password
       const strongPassword =
-        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{6,}$/
-
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{6,}$/
+      
       if (!strongPassword.test(data.password)) {
         throw new Error(
           "Password must contain uppercase, lowercase, number and special character (minimum 6 characters)."
         )
       }
-
+      
       // 3. Validate image
       if (!data.image || data.image.size === 0) {
         throw new Error("Please upload your profile image.")
       }
-
-
+      
+      
       if (!data.image.type.startsWith("image/")) {
         throw new Error("Please upload a valid image.")
       }
-
+      
       if (data.image.size > 5 * 1024 * 1024) {
         throw new Error("Image size must be less than 5MB.")
       }
-
+      
       // 4. Upload image to ImgBB
       const imageFormData = new FormData()
       imageFormData.append("image", data.image)
-
+      
       const imageResponse = await fetch(
         `https://api.imgbb.com/1/upload?key=${process.env.NEXT_PUBLIC_IMGBB_API_KEY}`,
         {
@@ -76,9 +77,9 @@ export default function SignUpPage() {
           body: imageFormData,
         }
       )
-
+      
       const imageResult = await imageResponse.json()
-
+      
       console.log(imageResult)
 
       if (!imageResponse.ok || !imageResult.success) {
@@ -181,7 +182,7 @@ export default function SignUpPage() {
                 id="role"
                 name="role"
                 required
-                defaultValue=""
+                defaultValue="customer"
                 className="h-10 w-full rounded-md border border-[var(--color-divider)] bg-[var(--color-background)] px-3 text-sm text-[var(--color-foreground)] outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
               >
                 <option value="" disabled>
