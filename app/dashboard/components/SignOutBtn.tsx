@@ -2,10 +2,9 @@ import { Button } from '@/components/ui/button';
 import { signOut } from '@/lib/auth-client';
 import { LogOut } from 'lucide-react';
 import { redirect } from 'next/navigation';
-import React from 'react';
 import toast from 'react-hot-toast';
 
-const signOutBtn = () => {
+const SignOutBtn = () => {
      async function handleSignOUt() {
        await signOut()
        toast.success("You sign out your account!")
@@ -29,4 +28,4 @@ const signOutBtn = () => {
     )
 };
 
-export default signOutBtn;
+export default SignOutBtn

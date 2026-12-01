@@ -7,14 +7,14 @@ import {
   UserRound,
 } from "lucide-react"
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
-import SignOutBtn  from "@/app/(auth)/signOutBtn"
 import { Badge } from "@/components/ui/badge"
 import { useSession } from "@/lib/auth-client"
 import GoBackHomeBtn from "@/components/goBackhomeBtn"
 import EditProfileDialog from "./EditProfileDialog"
 import Image from "next/image"
+import SignOutBtn from "../../components/SignOutBtn"
 
 export default function ProfilePage() {
   const { data: session } = useSession()
