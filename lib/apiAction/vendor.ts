@@ -15,11 +15,14 @@ export async function getVendorMenuItems(status = "all") {
   );
 }
 
-export async function createMenuItem(data: Record<string, unknown>) {
-  return await apiRequest<{ item: MenuItem }>("/api/vendor/menu-items", {
+export async function createMenuItem(data) {
+  const res = await fetch("/menuItems", {
     method: "POST",
-    body: jsonBody(data),
-  });
+    headers:{
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(data)
+  })
 }
 
 export async function getVendorMenuItem(id: string) {

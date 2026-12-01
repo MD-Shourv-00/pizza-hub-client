@@ -80,7 +80,6 @@ export default function SignUpPage() {
       
       const imageResult = await imageResponse.json()
       
-      console.log(imageResult)
 
       if (!imageResponse.ok || !imageResult.success) {
         throw new Error("Image upload failed. Please try again.")
