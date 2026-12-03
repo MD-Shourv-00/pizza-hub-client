@@ -1,4 +1,4 @@
-import { apiRequest, jsonBody } from "./client";
+import { apiRequest, jsonBody } from "./fetchHelper";
 import type { AdminOverview, AdminUser, MenuItem, Transaction } from "@/types/dashboard";
 
 export async function getAdminOverview() {

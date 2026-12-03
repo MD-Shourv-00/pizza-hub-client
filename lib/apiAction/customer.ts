@@ -1,4 +1,4 @@
-import { apiRequest, jsonBody } from "./client";
+import { apiRequest, jsonBody } from "./fetchHelper";
 import type { CustomerOrder } from "@/types/dashboard";
 
 export async function getCustomerOverview() {
