@@ -18,11 +18,12 @@ export async function createMenuItem(data: TypeOfItemsData) {
 }
 
 export async function getVendorMenuItem(status: string, query: string) {
-  const search = new URLSearchParams({
+  const params = new URLSearchParams({
     status, 
     query
-  })
-  const result = await apiRequest<MenuItem[]>(`/menuItems?search=${search}`);
+  }).toString();
+
+  const result = await apiRequest<MenuItem[]>(`/menuItems?${params}`);
 
   return result;
 }
