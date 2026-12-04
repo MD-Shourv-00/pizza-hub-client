@@ -9,11 +9,16 @@ import FilterTabs from "@/components/dashboard/FilterTabs"
 import PageHeader from "@/components/dashboard/PageHeader"
 import StatusBadge from "@/components/dashboard/StatusBadge"
 import EmptyState from "@/components/dashboard/EmptyState"
-import { getVendorMenuItem, updateActiveField } from "@/lib/apiAction/vendor"
+import {
+  deleteMenuItem,
+  getVendorMenuItem,
+  updateActiveField,
+} from "@/lib/apiAction/vendor"
 import { formatCurrency, getErrorMessage } from "@/lib/dashboard-utils"
 import toast from "react-hot-toast"
 import type { MenuItem } from "@/types/dashboard"
 import Image from "next/image"
+import EditMenuItemDialog from "./component/EditMenuItemDialog"
 
 const statusOptions = [
   "all",
@@ -44,7 +49,7 @@ export default function VendorMenuItems() {
     loadData()
   }, [status, query])
 
-  //handleAvailablity
+  //handle Availablity
   async function availability(item: MenuItem) {
     try {
       const updatedData = {
@@ -68,26 +73,24 @@ export default function VendorMenuItems() {
     }
   }
 
-  // async function availability(item: MenuItem) {
-  //   try {
-  //     await updateMenuItem(item._id, { isActive: !item.isActive })
-  //     toast.success("Availability updated")
-  //     await load()
-  //   } catch (error: unknown) {
-  //     toast.error(getErrorMessage(error))
-  //   }
-  // }
+  async function handleRemoveItem(
+    item: MenuItem,
+    id: string,
+    vendorEmail: string | undefined
+  ) {
+    if (!confirm("Delete this menu item?")) return
+    try {
+      await deleteMenuItem(id, vendorEmail)
 
-  // async function remove(id: string) {
-  //   if (!confirm("Delete this menu item?")) return
-  //   try {
-  //     await deleteMenuItem(id)
-  //     toast.success("Item deleted")
-  //     await load()
-  //   } catch (error: unknown) {
-  //     toast.error(getErrorMessage(error))
-  //   }
-  // }
+      setItems((prev) => prev.filter((el) => el._id !== item._id))
+
+      toast.success("Item deleted")
+    } catch (error: unknown) {
+      toast.error(getErrorMessage(error))
+    }
+  }
+
+
 
   return (
     <div className="space-y-6">
@@ -172,19 +175,14 @@ export default function VendorMenuItems() {
                     <Info size={15} />
                   </Button>
                 </Link>
-                <Button
-                  size="icon"
-                  variant="outline"
-                  aria-label={`Edit ${item.itemName}`}
-                  className="cursor-pointer"
-                >
-                  <Pencil size={15} />
-                </Button>
+               <EditMenuItemDialog item={item} setItems={setItems}/>
                 <Button
                   size="icon"
                   variant="outline"
                   aria-label={`Delete ${item.itemName}`}
-                  // onClick={() => remove(item._id)}
+                  onClick={() =>
+                    handleRemoveItem(item, item._id, item.vendorEmail)
+                  }
                   className="cursor-pointer"
                 >
                   <Trash2 size={15} />

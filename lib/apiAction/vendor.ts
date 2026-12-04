@@ -50,4 +50,22 @@ export async function updateActiveField(updatedData: updatedDataType){
   return result;
 }
 
+export async function deleteMenuItem(id: string, vendorEmail:string | undefined){
+  const result = await apiRequest<{
+    deletedCount: number
+}>(`/menuItems?id=${id}&vendorEmail=${vendorEmail}`, {method: "DELETE"})
+
+  return result;
+}
+
+export async function updateMenuItem(id: string, updatedData: {image: string}){
+  const result = await apiRequest<{
+    modifiedCount: number
+  }>(`/updateMenuItems?id=${id}`, {method: "PATCH", body: updatedData})
+
+  return result;
+}
+
+
+
 
