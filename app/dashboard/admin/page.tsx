@@ -14,18 +14,12 @@ import PageHeader from "@/components/dashboard/PageHeader"
 import StatCard from "@/components/dashboard/StatCard"
 import { Card, CardContent } from "@/components/ui/card"
 import StatusBadge from "@/components/dashboard/StatusBadge"
-import { getAdminOverview } from "@/lib/apiAction/admin"
 import { formatCurrency, formatDate } from "@/lib/dashboard-utils"
 import toast from "react-hot-toast"
 import { getErrorMessage } from "@/lib/dashboard-utils"
 import type { AdminOverview, Transaction } from "@/types/dashboard"
 export default function AdminOverview() {
   const [data, setData] = useState<AdminOverview | null>(null)
-  useEffect(() => {
-    getAdminOverview()
-      .then(setData)
-      .catch((error: unknown) => toast.error(getErrorMessage(error)))
-  }, [])
   return (
     <div>
       <PageHeader

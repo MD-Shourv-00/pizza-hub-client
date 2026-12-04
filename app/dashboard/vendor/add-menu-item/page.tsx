@@ -78,6 +78,7 @@ export default function AddMenuItem() {
         vendorId: user?.id,
         vendorEmail: user?.email,
         active: true,
+        createdAt: new Date()
       }
 
       console.log(itemsData)

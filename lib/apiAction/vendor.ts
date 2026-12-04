@@ -29,6 +29,7 @@ export async function getVendorMenuItem(status: string, query: string) {
   return result;
 }
 
+//  common details fetch
 export async function menuItemForDetails(id:string) {
 
   const result = await apiRequest<MenuItem>(`/menuItems/${id}`);
@@ -50,6 +51,7 @@ export async function updateActiveField(updatedData: updatedDataType){
   return result;
 }
 
+// menu delete by vendor and admin both
 export async function deleteMenuItem(id: string, vendorEmail:string | undefined){
   const result = await apiRequest<{
     deletedCount: number
@@ -58,6 +60,7 @@ export async function deleteMenuItem(id: string, vendorEmail:string | undefined)
   return result;
 }
 
+
 export async function updateMenuItem(id: string, updatedData: {image: string}){
   const result = await apiRequest<{
     modifiedCount: number
@@ -65,6 +68,10 @@ export async function updateMenuItem(id: string, updatedData: {image: string}){
 
   return result;
 }
+
+
+
+
 
 
 

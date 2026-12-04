@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import StatusBadge from "@/components/dashboard/StatusBadge";
 import EmptyState from "@/components/dashboard/EmptyState";
-import { getAdminUsers, updateUser, deleteUser } from "@/lib/apiAction/admin";
 import toast from "react-hot-toast";
 import { getErrorMessage } from "@/lib/dashboard-utils";
 import type { AdminUser, UserRole } from "@/types/dashboard";
@@ -29,7 +28,7 @@ export default function ManageUsers() {
       const params = new URLSearchParams();
       if (role !== "all") params.set("role", role);
       if (query) params.set("q", query);
-      const result = await getAdminUsers(`?${params.toString()}`);
+      // const result = await getAdminUsers(`?${params.toString()}`);
       setUsers(result.users);
     } catch (error: unknown) {
       toast.error(getErrorMessage(error));
@@ -40,7 +39,7 @@ export default function ManageUsers() {
 
   async function block(user: AdminUser) {
     try {
-      await updateUser(user.id, { isBlocked: !user.isBlocked });
+      // await updateUser(user.id, { isBlocked: !user.isBlocked });
       toast.success("User updated");
       await load();
     } catch (error: unknown) {
@@ -51,7 +50,7 @@ export default function ManageUsers() {
   async function remove(id: string) {
     if (!confirm("Permanently delete this user?")) return;
     try {
-      await deleteUser(id);
+      // await deleteUser(id);
       toast.success("User deleted");
       await load();
     } catch (error: unknown) {
@@ -61,7 +60,7 @@ export default function ManageUsers() {
 
   async function changeRole(id: string, nextRole: UserRole) {
     try {
-      await updateUser(id, { role: nextRole });
+      // await updateUser(id, { role: nextRole });
       toast.success("Role updated");
       await load();
     } catch (error: unknown) {
