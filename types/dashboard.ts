@@ -25,7 +25,7 @@ export interface MenuItem {
   area: string;
   city: string;
   status: MenuStatus;
-  isActive: boolean;
+  active: boolean;
   createdAt: string;
   vendorEmail?: string;
 }

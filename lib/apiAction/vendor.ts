@@ -36,6 +36,18 @@ export async function menuItemForDetails(id:string) {
   return result;
 }
 
+type updatedDataType = {
+  id: string,
+  isActive: boolean,
+}
 
+export async function updateActiveField(updatedData: updatedDataType){
+  const result = await apiRequest<{
+    acknowledged: boolean,
+    modifiedCount: number
+}>(`/menuItems`, {method: "PATCH", body: updatedData })
+
+  return result;
+}
 
 

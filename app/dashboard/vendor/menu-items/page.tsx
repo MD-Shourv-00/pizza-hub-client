@@ -9,7 +9,7 @@ import FilterTabs from "@/components/dashboard/FilterTabs"
 import PageHeader from "@/components/dashboard/PageHeader"
 import StatusBadge from "@/components/dashboard/StatusBadge"
 import EmptyState from "@/components/dashboard/EmptyState"
-import { getVendorMenuItem } from "@/lib/apiAction/vendor"
+import { getVendorMenuItem, updateActiveField } from "@/lib/apiAction/vendor"
 import { formatCurrency, getErrorMessage } from "@/lib/dashboard-utils"
 import toast from "react-hot-toast"
 import type { MenuItem } from "@/types/dashboard"
@@ -44,9 +44,29 @@ export default function VendorMenuItems() {
     loadData()
   }, [status, query])
 
-  const filteredItems = items.filter((item) =>
-    item.itemName?.toLowerCase().includes(query.toLowerCase())
-  )
+  //handleAvailablity
+  async function availability(item: MenuItem) {
+    try {
+      const updatedData = {
+        id: item._id,
+        isActive: !item.active,
+      }
+
+      const result = await updateActiveField(updatedData)
+
+      if (result.modifiedCount > 0) {
+        setItems((prev) =>
+          prev.map((el) =>
+            el._id === item._id ? { ...el, active: updatedData.isActive } : el
+          )
+        )
+
+        toast.success("Availability updated!")
+      }
+    } catch (error: unknown) {
+      toast.error(getErrorMessage(error))
+    }
+  }
 
   // async function availability(item: MenuItem) {
   //   try {
@@ -107,9 +127,9 @@ export default function VendorMenuItems() {
         />
       </section>
 
-      {filteredItems.length ? (
+      {items.length ? (
         <div className="overflow-hidden rounded-2xl border border-[var(--color-divider)] bg-[var(--color-card)]">
-          {filteredItems.map((item) => (
+          {items.map((item) => (
             <div
               key={item._id}
               className="flex flex-wrap items-center gap-4 border-b border-[var(--color-divider)] p-5 last:border-0 max-md:p-4"
@@ -133,8 +153,8 @@ export default function VendorMenuItems() {
                     <label className="flex cursor-pointer items-center gap-2 text-xs text-[var(--color-text-muted)]">
                       <input
                         type="checkbox"
-                        checked={!!item.isActive}
-                        // onChange={() => availability(item)}
+                        checked={item.active}
+                        onChange={() => availability(item)}
                       />
                       Available
                     </label>
