@@ -21,7 +21,7 @@ export async function apiRequest<T>(
       method,
       headers: {
         ...(body !== undefined && {
-          "Content-Type": "application/json",
+          "content-type": "application/json",
         }),
       },
       ...(body !== undefined && {

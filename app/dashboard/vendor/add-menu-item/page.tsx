@@ -77,6 +77,7 @@ export default function AddMenuItem() {
         status: "pending",
         vendorId: user?.id,
         vendorEmail: user?.email,
+        active: true,
       }
 
       console.log(itemsData)

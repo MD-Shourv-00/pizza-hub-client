@@ -9,6 +9,7 @@ interface TypeOfItemsData {
   status: string;
   vendorId: string | undefined;
   vendorEmail: string | undefined;
+  active: boolean;
 }
 
 export async function createMenuItem(data: TypeOfItemsData) {
@@ -27,6 +28,14 @@ export async function getVendorMenuItem(status: string, query: string) {
 
   return result;
 }
+
+export async function menuItemForDetails(id:string) {
+
+  const result = await apiRequest<MenuItem>(`/menuItems/${id}`);
+
+  return result;
+}
+
 
 
 

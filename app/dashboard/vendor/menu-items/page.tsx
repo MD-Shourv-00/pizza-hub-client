@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { Plus, Search, Trash2, Pencil } from "lucide-react"
+import { Plus, Search, Trash2, Pencil, Info } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import FilterTabs from "@/components/dashboard/FilterTabs"
@@ -31,7 +31,6 @@ export default function VendorMenuItems() {
   const [status, setStatus] = useState("all")
   const [query, setQuery] = useState("")
 
-  
   useEffect(() => {
     async function loadData() {
       try {
@@ -115,7 +114,7 @@ export default function VendorMenuItems() {
               key={item._id}
               className="flex flex-wrap items-center gap-4 border-b border-[var(--color-divider)] p-5 last:border-0 max-md:p-4"
             >
-              <div className="relative w-[70px] h-[70px] overflow-hidden">
+              <div className="relative h-[70px] w-[70px] overflow-hidden">
                 <Image
                   src={item.image}
                   alt={item.itemName}
@@ -150,9 +149,17 @@ export default function VendorMenuItems() {
                     aria-label={`Edit ${item.itemName}`}
                     className="cursor-pointer"
                   >
-                    <Pencil size={15} />
+                    <Info size={15} />
                   </Button>
                 </Link>
+                <Button
+                  size="icon"
+                  variant="outline"
+                  aria-label={`Edit ${item.itemName}`}
+                  className="cursor-pointer"
+                >
+                  <Pencil size={15} />
+                </Button>
                 <Button
                   size="icon"
                   variant="outline"
