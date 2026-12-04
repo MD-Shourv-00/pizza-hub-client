@@ -27,7 +27,7 @@ export interface MenuItem {
   status: MenuStatus;
   isActive: boolean;
   createdAt: string;
-  vendorName?: string;
+  vendorEmail?: string;
 }
 
 export interface CustomerOrder {
