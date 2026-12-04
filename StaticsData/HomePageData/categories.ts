@@ -6,47 +6,48 @@ export type PizzaCategory = {
   description: string;
 };
 
+
 export const pizzaCategories: PizzaCategory[] = [
   {
-    id: "classic",
-    name: "Classic Pizzas",
-    eyebrow: "TIMELESS FAVOURITES",
+    id: "pizza",
+    name: "Pizza",
+    eyebrow: "FRESH FROM THE OVEN",
     image: "https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=900&q=85",
-    description: "The flavours everyone comes back for.",
+    description: "Hot, cheesy pizzas made with fresh ingredients and delicious toppings.",
   },
   {
-    id: "vegetarian",
-    name: "Vegetarian Pizzas",
-    eyebrow: "FRESH & VIBRANT",
-    image: "https://images.unsplash.com/photo-1511689660979-10d2b1aada49?auto=format&fit=crop&w=900&q=85",
-    description: "A colourful slice of the garden.",
+    id: "burger",
+    name: "Burger",
+    eyebrow: "BIG & JUICY",
+    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85",
+    description: "Juicy burgers stacked with fresh ingredients and irresistible flavours.",
   },
   {
-    id: "meat",
-    name: "Meat Lovers",
-    eyebrow: "BIG, BOLD FLAVOUR",
-    image: "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=900&q=85",
-    description: "Loaded toppings for serious cravings.",
-  },
-  {
-    id: "specialty",
-    name: "Specialty / Gourmet Pizzas",
-    eyebrow: "MADE TO IMPRESS",
-    image: "https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=900&q=85",
-    description: "Creative combinations, carefully crafted.",
+    id: "pasta",
+    name: "Pasta",
+    eyebrow: "RICH & CREAMY",
+    image: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=85",
+    description: "Delicious pasta tossed in rich sauces with fresh herbs and ingredients.",
   },
   {
     id: "sides",
-    name: "Sides & Appetizers",
-    eyebrow: "A LITTLE EXTRA",
-    image: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=900&q=85",
-    description: "The perfect companions to your pizza.",
+    name: "Sides",
+    eyebrow: "PERFECT ADDITIONS",
+    image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=85",
+    description: "Crispy fries, cheesy bites, and tasty sides to complete your meal.",
   },
   {
-    id: "desserts",
-    name: "Beverages & Desserts",
-    eyebrow: "SIP. SWEET. REPEAT.",
+    id: "dessert",
+    name: "Dessert",
+    eyebrow: "SWEET INDULGENCE",
     image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=85",
-    description: "Save a little room for something sweet.",
+    description: "Treat yourself to delightful desserts and something sweet after every meal.",
   },
-];
+  {
+    id: "drinks",
+    name: "Drinks",
+    eyebrow: "REFRESH & RECHARGE",
+    image: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=85",
+    description: "Refreshing drinks and cool beverages to make every bite better.",
+  },
+]

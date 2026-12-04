@@ -5,7 +5,7 @@ const GoBackHomeBtn = () => {
   return (
     <Link href="/">
       <button
-        className=" cursor-pointer group relative h-14 w-48 rounded-2xl bg-white text-center text-xl font-semibold text-black"
+        className="cursor-pointer group relative h-14 w-48 mb-5 rounded-2xl bg-white text-center text-xl font-semibold text-black"
         type="button"
       >
         <div className="absolute top-[4px] left-1 z-10 flex h-12 w-1/4 items-center justify-center rounded-xl bg-[var(--color-primary)] duration-500 group-hover:w-[184px]">

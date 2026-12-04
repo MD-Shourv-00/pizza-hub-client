@@ -20,7 +20,6 @@ const statusOptions = [
   "pending",
   "approved",
   "rejected",
-  "inactive",
   "all",
 ].map((value) => ({
   value,

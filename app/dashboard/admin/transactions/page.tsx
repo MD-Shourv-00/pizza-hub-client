@@ -5,7 +5,6 @@ import PageHeader from "@/components/dashboard/PageHeader";
 import FilterTabs from "@/components/dashboard/FilterTabs";
 import { Input } from "@/components/ui/input";
 import StatusBadge from "@/components/dashboard/StatusBadge";
-import { getAdminTransactions } from "@/lib/apiAction/admin";
 import { formatCurrency, formatDate, getErrorMessage } from "@/lib/dashboard-utils";
 import toast from "react-hot-toast";
 import type { Transaction } from "@/types/dashboard";
@@ -36,7 +35,7 @@ export default function Transactions() {
       if (plan !== "all") params.set("plan", plan);
       if (from) params.set("from", from);
       if (to) params.set("to", to);
-      setData(await getAdminTransactions(`?${params.toString()}`));
+      // setData(await getAdminTransactions(`?${params.toString()}`));
     } catch (error: unknown) {
       toast.error(getErrorMessage(error));
     }

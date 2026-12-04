@@ -1,20 +1,32 @@
-"use client";
+"use client"
 
 import { motion } from "framer-motion"
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { useSelectedCategory } from "@/components/providers/CategoryProvider";
-import { pizzaCategories } from "@/StaticsData/HomePageData/categories";
-import { featuredMenuItems } from "@/StaticsData/HomePageData/featured-menu";
-import { PizzaCard } from "@/components/HomePageSection/FeaturedMenu/PizzaCard";
-import GoBackHomeBtn from "@/components/goBackhomeBtn";
-
-const visibleItems = featuredMenuItems.filter((item) => item.approved && item.active).slice(0, 6);
-
+import { useSelectedCategory } from "@/components/providers/CategoryProvider"
+import { pizzaCategories } from "@/StaticsData/HomePageData/categories"
+import { PizzaCard } from "@/components/HomePageSection/FeaturedMenu/PizzaCard"
+import GoBackHomeBtn from "@/components/goBackhomeBtn"
+import { MenuItem } from "@/types/dashboard"
+import { getPublicMenuItems } from "@/lib/apiAction/public"
+import toast from "react-hot-toast"
+import { getErrorMessage } from "@/lib/dashboard-utils"
+import { useEffect, useState } from "react"
 
 export default function MenuPage() {
-  const { selectedCategory, setSelectedCategory } = useSelectedCategory();
+  const [items, setItems] = useState<MenuItem[]>([])
+  const { selectedCategory, setSelectedCategory } = useSelectedCategory()
+
+  useEffect(() => {
+    async function loadData() {
+      try {
+        const result = await getPublicMenuItems(selectedCategory)
+        setItems(result)
+      } catch (error: unknown) {
+        toast.error(getErrorMessage(error))
+      }
+    }
+
+    loadData()
+  }, [selectedCategory])
 
   return (
     <main className="min-h-screen bg-[var(--color-bg)] px-6 pt-15 pb-20 max-sm:px-4">
@@ -54,9 +66,9 @@ export default function MenuPage() {
 
         {/* show pizza items */}
         <div className="mt-12 grid grid-cols-3 gap-6 max-lg:grid-cols-2 max-md:gap-4 max-sm:grid-cols-1">
-          {visibleItems.map((item, index) => (
+          {items.map((item, index) => (
             <motion.div
-              key={item.id}
+              key={item._id}
               initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.12 }}
