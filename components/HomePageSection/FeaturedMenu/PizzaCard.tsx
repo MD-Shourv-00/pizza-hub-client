@@ -41,7 +41,7 @@ export function PizzaCard({ item }: { item: MenuItem }) {
           </p>
         </div>
         <Button asChild variant="outline" className="mt-5 w-full">
-          <Link href={`/menu/${item._id}`}>View Details</Link>
+          <Link href={`/menu/${item._id}?orderBtn=true`}>View Details</Link>
         </Button>
       </div>
     </article>

@@ -4,11 +4,19 @@ import { Map, MapPin, Star } from "lucide-react"
 import { formatCurrency } from "@/lib/utils"
 import { menuItemForDetails } from "@/lib/apiAction/vendor"
 import BackBtn from "./BackBtn"
+import OrderFormDialog from "./OrderFormDialog"
 
-const CommonMenuDetails = async ({ id }: { id: string }) => {
+const CommonMenuDetails = async ({
+  id,
+  orderBtn,
+}: {
+  id: string
+  orderBtn?: boolean
+}) => {
   const item = await menuItemForDetails(id)
-  console.log(item, "form 11")
   if (!item) notFound()
+
+  console.log(orderBtn)
 
   return (
     <main className="min-h-screen bg-[var(--color-bg)] px-6 pt-28 pb-20 max-sm:px-4">
@@ -55,6 +63,17 @@ const CommonMenuDetails = async ({ id }: { id: string }) => {
           </div>
         </article>
       </div>
+      {orderBtn ? (
+        <div className="mt-5 flex justify-center">
+          {" "}
+          <OrderFormDialog
+            productPrice={Number(item.price)}
+            productName={item.itemName}
+          />
+        </div>
+      ) : (
+        <></>
+      )}
     </main>
   )
 }

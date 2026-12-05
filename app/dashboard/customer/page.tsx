@@ -13,7 +13,7 @@ import PageHeader from "@/components/dashboard/PageHeader"
 import StatCard from "@/components/dashboard/StatCard"
 import OrderCard from "@/components/dashboard/OrderCard"
 import EmptyState from "@/components/dashboard/EmptyState"
-import { getCustomerOverview } from "@/lib/apiAction/customer"
+// import { getCustomerOverview } from "@/lib/apiAction/customer"
 import toast from "react-hot-toast"
 import { getErrorMessage } from "@/lib/dashboard-utils"
 import type { CustomerOrder } from "@/types/dashboard"
@@ -22,11 +22,11 @@ export default function CustomerOverview() {
     stats: Record<string, number>
     latestOrder: CustomerOrder | null
   } | null>(null)
-  useEffect(() => {
-    getCustomerOverview()
-      .then(setData)
-      .catch((error: unknown) => toast.error(getErrorMessage(error)))
-  }, [])
+  // useEffect(() => {
+  //   getCustomerOverview()
+  //     .then(setData)
+  //     .catch((error: unknown) => toast.error(getErrorMessage(error)))
+  // }, [])
   return (
     <div>
       <PageHeader
