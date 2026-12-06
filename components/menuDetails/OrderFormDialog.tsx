@@ -22,6 +22,10 @@ import {
   MapPin,
   CheckCircle2,
 } from "lucide-react"
+import { useSessionClient } from "@/lib/currentUserSession/useSessionClient"
+import { createOrder } from "@/lib/apiAction/customer"
+import { CustomerOrder } from "@/types/dashboard"
+import toast from "react-hot-toast"
 
 type OrderFormData = {
   name: string
@@ -33,12 +37,26 @@ type OrderFormData = {
 type FormDialogProps = {
   productName: string
   productPrice: number
+  productId: string
+  vendorId: string
 }
 
 const DELIVERY_CHARGE = 70
 
-const OrderFormDialog = ({ productName, productPrice }: FormDialogProps) => {
+const OrderFormDialog = ({
+  productName,
+  productPrice,
+  productId,
+  vendorId,
+}: FormDialogProps) => {
   const router = useRouter()
+
+  //use session
+  const { user } = useSessionClient()
+
+  if(!user){
+    router.replace("/login");
+  }
 
   const [formData, setFormData] = useState<OrderFormData>({
     name: "",
@@ -62,6 +80,10 @@ const OrderFormDialog = ({ productName, productPrice }: FormDialogProps) => {
     return `৳${price.toLocaleString("en-BD")}`
   }
 
+  //calculate delivery date
+  const deliveryTime = new Date()
+  deliveryTime.setHours(deliveryTime.getHours() + 3).toLocaleString()
+
   // Handle input changes
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -82,15 +104,20 @@ const OrderFormDialog = ({ productName, productPrice }: FormDialogProps) => {
     try {
       setLoading(true)
 
-      // TODO: Send order data to backend
-      // await createOrder({
-      //   ...formData,
-      //   productName,
-      //   productPrice,
-      //   deliveryCharge: DELIVERY_CHARGE,
-      //   totalPrice,
-      // })
+      const orderData: CustomerOrder = {
+        ...formData,
+        deliveryCharge: DELIVERY_CHARGE,
+        customerId: user?.id,
+        vendorId,
+        productId,
+        createdAt: new Date(),
+        deliveryDate: deliveryTime,
+        status: "pending",
+      }
 
+      // Send order data to backend
+       await createOrder(orderData)
+      toast.success("You Placed a new order!")
       router.push("/success/order-success")
     } catch (error) {
       setError(error instanceof Error ? error.message : "Something went wrong!")

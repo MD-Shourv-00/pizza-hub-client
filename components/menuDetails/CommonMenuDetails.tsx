@@ -69,6 +69,8 @@ const CommonMenuDetails = async ({
           <OrderFormDialog
             productPrice={Number(item.price)}
             productName={item.itemName}
+            productId={item._id}
+            vendorId={item.vendorId}
           />
         </div>
       ) : (

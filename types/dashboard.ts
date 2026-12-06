@@ -1,7 +1,7 @@
 export type UserRole = "admin" | "vendor" | "customer";
 export type SubscriptionPlan = "free" | "basic" | "pro" | "premium";
 export type MenuStatus = "pending" | "approved" | "rejected" | "inactive";
-export type OrderStatus = "pending" | "accepted" | "rejected" | "preparing" | "delivered" | "cancelled";
+export type OrderStatus = "pending" | "accepted" | "rejected" | "delivered" | "cancelled";
 export type PaymentStatus = "pending" | "paid" | "failed" | "refunded";
 
 export interface DashboardUser {
@@ -31,24 +31,17 @@ export interface MenuItem {
 }
 
 export interface CustomerOrder {
-  _id: string;
-  customerId: string;
-  vendorId: string;
-  customerName: string;
-  customerEmail: string;
-  itemId: string;
-  itemName: string;
-  itemImage?: string;
-  quantity?: number;
-  totalAmount?: number;
-  deliveryDate: string;
-  deliveryAddress: string;
-  deliveryType?: string;
-  message?: string;
-  status: OrderStatus;
-  createdAt: string;
-  vendorName?: string;
-  vendorEmail?: string;
+    deliveryCharge: number;
+    customerId: string | undefined;
+    vendorId: string;
+    productId: string;
+    createdAt: Date;
+    deliveryDate: Date;
+    status: OrderStatus;
+    name: string;
+    mobile: string;
+    address: string;
+    message: string;
 }
 
 export interface Transaction {
