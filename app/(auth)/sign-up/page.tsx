@@ -102,7 +102,7 @@ export default function SignUpPage() {
 
       toast.success("Account created successfully!")
 
-      router.push('/dashboard')
+      router.push('/')
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.")
       toast.error(error)

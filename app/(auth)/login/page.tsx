@@ -61,7 +61,7 @@ export default function SignInPage() {
       toast.success("Login successfully!")
 
       // Redirect after successful sign-in
-      router.push("/dashboard")
+      router.push("/")
     } catch (err) {
       setError(
         err instanceof Error

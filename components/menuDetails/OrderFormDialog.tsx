@@ -128,14 +128,12 @@ const OrderFormDialog = ({
 
   return (
     <Dialog>
-      <DialogTrigger>
-        <div className="flex items-center gap-3 rounded-2xl bg-[var(--color-primary)] px-7 py-5 py-6 text-[var(--color-cream)] hover:bg-[var(--color-dark)]">
+      <DialogTrigger className="flex items-center gap-3 rounded-2xl bg-[var(--color-primary)] px-7 py-5 py-6 text-[var(--color-cream)] hover:bg-[var(--color-dark)]">
           <ShoppingBag className="size-5" />
           Order and Pay Now
-        </div>
       </DialogTrigger>
 
-      <DialogContent className="w-[calc(100%-24px)] max-w-[900px] overflow-visible border-[var(--color-divider)] bg-[var(--color-cream)] p-0 text-[var(--color-ink)] sm:rounded-2xl">
+      <DialogContent className="w-[calc(100%-24px)] max-w-[1000px] overflow-visible border-[var(--color-divider)] bg-[var(--color-cream)] p-0 text-[var(--color-ink)] sm:rounded-2xl ">
         {/* HEADER */}
         <DialogHeader className="border-b border-[var(--color-divider)] px-5 py-4 sm:px-6">
           <DialogTitle className="text-xl font-bold text-[var(--color-dark)] sm:text-2xl">
