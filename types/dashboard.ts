@@ -31,17 +31,18 @@ export interface MenuItem {
 }
 
 export interface CustomerOrder {
-    deliveryCharge: number;
-    customerId: string | undefined;
-    vendorId: string;
-    productId: string;
-    createdAt: Date;
-    deliveryDate: Date;
-    status: OrderStatus;
-    name: string;
-    mobile: string;
-    address: string;
-    message: string;
+  _id: string;
+  deliveryCharge: number;
+  customerId: string | undefined;
+  vendorId: string;
+  productId: string;
+  createdAt: Date;
+  deliveryDate: Date;
+  status: OrderStatus;
+  name: string;
+  mobile: string;
+  address: string;
+  message: string;
 }
 
 export interface Transaction {

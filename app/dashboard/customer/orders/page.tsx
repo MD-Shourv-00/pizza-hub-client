@@ -9,15 +9,15 @@ import EmptyState from "@/components/dashboard/EmptyState"
 import toast from "react-hot-toast"
 import { getErrorMessage } from "@/lib/dashboard-utils"
 import type { CustomerOrder } from "@/types/dashboard"
-import { getCustomerOrders } from "@/lib/apiAction/customer"
+import { getCustomerOrders, updateOrderStatus } from "@/lib/apiAction/customer"
 import { useSessionClient } from "@/lib/currentUserSession/useSessionClient"
-import { redirect } from "next/navigation"
 
 const statusOptions = [
   "all",
   "pending",
   "accepted",
   "delivered",
+  "rejected",
   "cancelled",
 ].map((value) => ({
   value,
@@ -28,10 +28,6 @@ export default function CustomerOrders() {
   const [orders, setOrders] = useState<CustomerOrder[]>([])
   const [status, setStatus] = useState("all")
   const { user } = useSessionClient()
-
-  if(!user){
-    redirect("/login");
-  }
 
   useEffect(() => {
     async function load() {
@@ -45,15 +41,22 @@ export default function CustomerOrders() {
     load()
   }, [status, user])
 
-  // async function cancel(id: string) {
-  //   try {
-  //     await cancelCustomerOrder(id);
-  //     toast.success("Order cancelled");
-  //     await load();
-  //   } catch (error: unknown) {
-  //     toast.error(getErrorMessage(error));
-  //   }
-  // }
+  async function cancel(orderId: string) {
+    try {
+      const updatedOrder = {
+        newStatus: "cancelled",
+      }
+      const res = await updateOrderStatus(updatedOrder, orderId)
+      if (res.modifiedCount > 0) {
+        toast.success("Order cancelled")
+        setOrders((prev) =>
+          prev.map((el) => (el.status ? { ...el, status: "cancelled" } : el))
+        )
+      }
+    } catch (error: unknown) {
+      toast.error(getErrorMessage(error))
+    }
+  }
 
   return (
     <div className="space-y-6">
@@ -76,7 +79,7 @@ export default function CustomerOrders() {
               key={order._id}
               order={order}
               customer
-              onCancel={() => order._id}
+              onCancel={() => cancel(order._id)}
             />
           ))}
         </div>

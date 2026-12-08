@@ -1,4 +1,4 @@
-import { MenuItem } from "@/types/dashboard";
+import { CustomerOrder, MenuItem } from "@/types/dashboard";
 import { apiRequest } from "./fetchHelper";
 
 /*============= vendor api action =============*/
@@ -30,7 +30,7 @@ export async function getVendorMenuItem(status: string, query: string) {
 }
 
 //  common details fetch
-export async function menuItemForDetails(id:string) {
+export async function menuItemForDetails(id:string ) {
 
   const result = await apiRequest<MenuItem>(`/menuItems/${id}`);
 
@@ -67,6 +67,12 @@ export async function updateMenuItem(id: string, updatedData: {image: string}){
   }>(`/updateMenuItems?id=${id}`, {method: "PATCH", body: updatedData})
 
   return result;
+}
+
+// get my order
+export const getCusomerOrdersForVendor = async (status: string, vendorId?: string | undefined) => {
+  const result = await apiRequest<CustomerOrder[]>(`/orderItems?id=${vendorId}&status=${status}`,)
+    return result;
 }
 
 
