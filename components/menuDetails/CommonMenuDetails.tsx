@@ -1,10 +1,11 @@
 import Image from "next/image"
-import { notFound } from "next/navigation"
+import { notFound, redirect } from "next/navigation"
 import { Map, MapPin, Star } from "lucide-react"
 import { formatCurrency } from "@/lib/utils"
 import { menuItemForDetails } from "@/lib/apiAction/vendor"
 import BackBtn from "./BackBtn"
 import OrderFormDialog from "./OrderFormDialog"
+import { getSessionServer } from "@/lib/currentUserSession/getSessionServer"
 
 const CommonMenuDetails = async ({
   id,
@@ -15,6 +16,11 @@ const CommonMenuDetails = async ({
 }) => {
   const item = await menuItemForDetails(id)
   if (!item) notFound()
+
+  //get session
+  const { user } = await getSessionServer()
+
+  if (!user) redirect("/login");
 
   console.log(orderBtn)
 
@@ -63,7 +69,7 @@ const CommonMenuDetails = async ({
           </div>
         </article>
       </div>
-      {orderBtn ? (
+      {orderBtn && !(user?.role === "vendor" || user?.role === "admin") && (
         <div className="mt-5 flex justify-center">
           {" "}
           <OrderFormDialog
@@ -73,8 +79,6 @@ const CommonMenuDetails = async ({
             vendorId={item.vendorId}
           />
         </div>
-      ) : (
-        <></>
       )}
     </main>
   )
