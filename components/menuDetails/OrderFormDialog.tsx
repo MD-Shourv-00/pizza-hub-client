@@ -51,13 +51,6 @@ const OrderFormDialog = ({
 }: FormDialogProps) => {
   const router = useRouter()
 
-  //use session
-  const { user } = useSessionClient()
-
-  if(!user){
-    router.replace("/login");
-  }
-
   const [formData, setFormData] = useState<OrderFormData>({
     name: "",
     mobile: "",
@@ -67,6 +60,10 @@ const OrderFormDialog = ({
 
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
+
+  //use session
+  const { user, isLoading } = useSessionClient()
+  if (isLoading || !user) return null
 
   // Calculate total price
   const calculateTotalPrice = (price: number) => {
@@ -116,7 +113,7 @@ const OrderFormDialog = ({
       }
 
       // Send order data to backend
-       await createOrder(orderData)
+      await createOrder(orderData)
       toast.success("You Placed a new order!")
       router.push("/success/order-success")
     } catch (error) {
@@ -129,11 +126,11 @@ const OrderFormDialog = ({
   return (
     <Dialog>
       <DialogTrigger className="flex items-center gap-3 rounded-2xl bg-[var(--color-primary)] px-7 py-5 py-6 text-[var(--color-cream)] hover:bg-[var(--color-dark)]">
-          <ShoppingBag className="size-5" />
-          Order and Pay Now
+        <ShoppingBag className="size-5" />
+        Order and Pay Now
       </DialogTrigger>
 
-      <DialogContent className="w-[calc(100%-24px)] max-w-[1000px] overflow-visible border-[var(--color-divider)] bg-[var(--color-cream)] p-0 text-[var(--color-ink)] sm:rounded-2xl ">
+      <DialogContent className="w-[calc(100%-24px)] max-w-[1000px] overflow-visible border-[var(--color-divider)] bg-[var(--color-cream)] p-0 text-[var(--color-ink)] sm:rounded-2xl">
         {/* HEADER */}
         <DialogHeader className="border-b border-[var(--color-divider)] px-5 py-4 sm:px-6">
           <DialogTitle className="text-xl font-bold text-[var(--color-dark)] sm:text-2xl">

@@ -17,8 +17,10 @@ import Image from "next/image"
 import SignOutBtn from "../../components/SignOutBtn"
 
 export default function ProfilePage() {
-  const { data: session } = useSession()
+  const { data: session, isPending } = useSession()
   const user = session?.user
+
+    if (isPending || !user) return null
 
   const isVendor = user?.role === "vendor"
   const isPremium = user?.subscription === "premium"

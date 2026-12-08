@@ -17,11 +17,11 @@ import Image from "next/image"
 import SignOutBtn from "../../components/SignOutBtn"
 
 export default function ProfilePage() {
-  const { data: session } = useSession()
+  const { data: session, isPending } = useSession()
   const user = session?.user
 
-  const isVendor = user?.role === "vendor"
-  const isPremium = user?.subscription === "premium"
+
+  if (isPending || !user) return null
 
 
   return (
@@ -103,91 +103,6 @@ export default function ProfilePage() {
             />
           </div>
         </section>
-
-
-        {/* Vendor Subscription */}
-        {isVendor && (
-          <section className="space-y-4">
-            <h2
-              className="text-lg font-semibold"
-              style={{ color: "var(--color-ink)" }}
-            >
-              My Subscription
-            </h2>
-
-            <div
-              className="rounded-2xl border p-6 md:p-8"
-              style={{
-                backgroundColor: "var(--color-dark)",
-                borderColor: "var(--color-border-dark)",
-              }}
-            >
-              <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-                <div className="space-y-3">
-                  <div
-                    className="flex items-center gap-2 text-sm"
-                    style={{ color: "var(--color-text-on-dark)" }}
-                  >
-                    <Store size={17} />
-                    Vendor Membership
-                  </div>
-
-                  <div className="flex items-center gap-3">
-                    <h3
-                      className="text-3xl font-bold capitalize"
-                      style={{ color: "var(--color-bg)" }}
-                    >
-                      {user?.subscription} Plan
-                    </h3>
-
-                    {isPremium && (
-                      <Crown
-                        size={25}
-                        style={{ color: "var(--color-primary)" }}
-                      />
-                    )}
-                  </div>
-
-                  <p
-                    className="max-w-md text-sm"
-                    style={{ color: "var(--color-text-on-dark)" }}
-                  >
-                    {isPremium
-                      ? "Enjoy your premium membership and grow your pizza business with PizzaHub."
-                      : "You are currently using the free plan. Upgrade to unlock more features."}
-                  </p>
-                </div>
-
-                <Badge
-                  className="w-fit capitalize"
-                  style={{
-                    backgroundColor: "var(--color-primary)",
-                    color: "var(--color-bg)",
-                  }}
-                >
-                  {isPremium ? "Premium Member" : "Free Member"}
-                </Badge>
-              </div>
-
-              {!isPremium && (
-                <div className="mt-6">
-                  <Button
-                    asChild
-                    style={{
-                      backgroundColor: "var(--color-primary)",
-                      color: "var(--color-bg)",
-                    }}
-                  >
-                    <Link href="/pricing">
-                      <Crown size={16} className="mr-2" />
-                      Upgrade Plan
-                    </Link>
-                  </Button>
-                </div>
-              )}
-            </div>
-          </section>
-        )}
 
         {/* Actions */}
         <section

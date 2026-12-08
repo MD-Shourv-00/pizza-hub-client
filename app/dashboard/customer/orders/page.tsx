@@ -11,6 +11,7 @@ import { getErrorMessage } from "@/lib/dashboard-utils"
 import type { CustomerOrder } from "@/types/dashboard"
 import { getCustomerOrders, updateOrderStatus } from "@/lib/apiAction/customer"
 import { useSessionClient } from "@/lib/currentUserSession/useSessionClient"
+import { useRouter } from "next/router"
 
 const statusOptions = [
   "all",
@@ -27,7 +28,15 @@ const statusOptions = [
 export default function CustomerOrders() {
   const [orders, setOrders] = useState<CustomerOrder[]>([])
   const [status, setStatus] = useState("all")
-  const { user } = useSessionClient()
+  const { user, isLoading } = useSessionClient()
+
+  const router = useRouter();
+
+  useEffect(() => {
+    if(!isLoading && !user){
+      router.push("/login")
+    }
+  }, [user, isLoading, router])
 
   useEffect(() => {
     async function load() {

@@ -132,8 +132,8 @@ export default function OrderCard({
         )}
         <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--color-divider)] pt-4">
           <Dialog>
-            <DialogTrigger>View details</DialogTrigger>
-            <DialogContent>
+            <DialogTrigger className="bg-[var(--color-primary)] rounded-2xl px-4 py-3 cursor-pointer hover:bg-amber-800 duration-300">View details</DialogTrigger>
+            <DialogContent className="bg-black/70 ">
               <DialogHeader>
                 <DialogTitle>Order details</DialogTitle>
               </DialogHeader>

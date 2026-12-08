@@ -12,6 +12,9 @@ export const authClient = createAuthClient({
         user: {
             role: {
                 type: "string"
+            },
+            subscription: {
+                type: "string"
             }
         }
     })],
