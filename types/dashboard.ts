@@ -3,6 +3,7 @@ export type SubscriptionPlan = "free" | "basic" | "pro" | "premium";
 export type MenuStatus = "pending" | "approved" | "rejected" | "inactive";
 export type OrderStatus = "pending" | "accepted" | "rejected" | "delivered" | "cancelled";
 export type PaymentStatus = "pending" | "paid" | "failed" | "refunded";
+export type SubscriptionTier = 'free' | 'pro' | 'enterprise';
 
 export interface DashboardUser {
   id: string;
@@ -60,12 +61,17 @@ export interface Transaction {
 }
 
 export interface AdminUser {
-  id: string;
+  _id: string;
   name: string;
   email: string;
+  emailVerified: boolean;
+  image: string | null;
+  createdAt: Date | string;
+  updatedAt: Date | string;
   role: UserRole;
-  subscription?: SubscriptionPlan;
+  subscription: SubscriptionTier;
   isBlocked: boolean;
+  expireDate: Date | string | null;
 }
 
 export interface AdminOverview {

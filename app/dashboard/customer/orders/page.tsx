@@ -48,7 +48,7 @@ export default function CustomerOrders() {
       }
     }
     load()
-  }, [status, user])
+  }, [status, user, router])
 
   async function cancel(orderId: string) {
     try {
