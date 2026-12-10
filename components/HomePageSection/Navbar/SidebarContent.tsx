@@ -39,7 +39,7 @@ export function SidebarContent() {
 
   const user = session?.user
   
-  if (isPending || !user) return null;
+  if (isPending) return null;
   
     return (
       <div className="flex h-full flex-col px-6 pt-16 pb-6">

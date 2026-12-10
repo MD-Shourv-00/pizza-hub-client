@@ -79,9 +79,7 @@ export default function SignInPage() {
     <main className="flex min-h-screen items-center justify-center bg-[var(--color-background)] px-4 py-10">
       <Card className="w-full max-w-md border-[var(--color-divider)] bg-[var(--color-card)] shadow-xl">
         <CardHeader className="space-y-3 text-center">
-          <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-[var(--color-primary)] text-white">
             <GoBackHomeBtn />
-          </div>
 
           <CardTitle className="text-2xl font-bold text-[var(--color-foreground)] sm:text-3xl">
             Welcome Back!

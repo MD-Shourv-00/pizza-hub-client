@@ -29,7 +29,7 @@ export function FeaturedMenuSection() {
   }, [])
   return (
     <section className="bg-[var(--color-bg)] py-24 max-md:py-16">
-      <div className="max-w-container container px-6 max-sm:px-4">
+      <div className="max-w-container mx-auto container px-6 max-sm:px-4">
         <SectionHeading
           eyebrow="THE CROWD PLEASERS"
           title="A Few Favourites to Get You Started"

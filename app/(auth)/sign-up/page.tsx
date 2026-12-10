@@ -22,7 +22,7 @@ import GoBackHomeBtn from "@/components/goBackhomeBtn"
 export default function SignUpPage() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
-  const router = useRouter();
+  const router = useRouter()
 
   const handleSignUp = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -41,35 +41,33 @@ export default function SignUpPage() {
         image: File
       }
 
-      
       // 2. Validate password
       const strongPassword =
-      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{6,}$/
-      
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{6,}$/
+
       if (!strongPassword.test(data.password)) {
         throw new Error(
           "Password must contain uppercase, lowercase, number and special character (minimum 6 characters)."
         )
       }
-      
+
       // 3. Validate image
       if (!data.image || data.image.size === 0) {
         throw new Error("Please upload your profile image.")
       }
-      
-      
+
       if (!data.image.type.startsWith("image/")) {
         throw new Error("Please upload a valid image.")
       }
-      
+
       if (data.image.size > 5 * 1024 * 1024) {
         throw new Error("Image size must be less than 5MB.")
       }
-      
+
       // 4. Upload image to ImgBB
       const imageFormData = new FormData()
       imageFormData.append("image", data.image)
-      
+
       const imageResponse = await fetch(
         `https://api.imgbb.com/1/upload?key=${process.env.NEXT_PUBLIC_IMGBB_API_KEY}`,
         {
@@ -77,9 +75,8 @@ export default function SignUpPage() {
           body: imageFormData,
         }
       )
-      
+
       const imageResult = await imageResponse.json()
-      
 
       if (!imageResponse.ok || !imageResult.success) {
         throw new Error("Image upload failed. Please try again.")
@@ -102,7 +99,7 @@ export default function SignUpPage() {
 
       toast.success("Account created successfully!")
 
-      router.push('/')
+      router.push("/")
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.")
       toast.error(error)
@@ -115,9 +112,7 @@ export default function SignUpPage() {
     <main className="flex min-h-screen items-center justify-center bg-[var(--color-background)] px-4 py-10">
       <Card className="w-full max-w-lg border-[var(--color-divider)] bg-[var(--color-card)] shadow-xl">
         <CardHeader className="space-y-3 text-center">
-          <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-[var(--color-primary)] text-white">
-            <GoBackHomeBtn />
-          </div>
+          <GoBackHomeBtn />
 
           <CardTitle className="text-2xl font-bold text-[var(--color-foreground)] sm:text-3xl">
             Join PizzaHub

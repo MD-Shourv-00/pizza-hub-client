@@ -14,7 +14,16 @@ export const authClient = createAuthClient({
                 type: "string"
             },
             subscription: {
-                type: "string"
+                type: "string",
+                input: false,
+            },
+            isBlocked: {
+                type: "boolean",
+                input: false,
+            },
+            expireDate: {
+                type: "string",
+                input: false,
             }
         }
     })],
