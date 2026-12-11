@@ -72,7 +72,7 @@ export const Sidebar = ({ user, setOpen, links, role }: PropsType) => {
         })}
       </nav>
       <div className="mt-4 rounded-2xl bg-[var(--color-surface-elevated)] p-3">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center mb-5 gap-3">
           <Avatar className="overflow-hidden">
             {user?.image ? (
               <Image
@@ -89,7 +89,17 @@ export const Sidebar = ({ user, setOpen, links, role }: PropsType) => {
             <p className="truncate text-sm font-bold">{user.name}</p>
             <p className="truncate text-xs text-[var(--color-text-muted)] capitalize">
               {role}
-              {role === "vendor" ? ` · ${user.subscription || "free"}` : ""}
+              {user.role === "vendor" ? (
+                user.subscription === "premium" ? (
+                  <span className="text-[14px] font-bold tracking-wider text-[var(--color-premium)]">
+                    . {user.subscription}
+                  </span>
+                ) : (
+                  <span> . {user.subscription}</span>
+                )
+              ) : (
+                <></>
+              )}
             </p>
           </div>
         </div>

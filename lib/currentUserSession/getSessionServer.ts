@@ -1,9 +1,9 @@
-import { cache } from "react";
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth"; // adjust to your Better Auth server instance path
 import { isAPIError } from "better-auth/api";
 
-export const getSessionServer = cache(async () => {
+export const getSessionServer = async () => {
+    "use server"
     try {
         const sessionData = await auth.api.getSession({
             headers: await headers(),
@@ -35,4 +35,4 @@ export const getSessionServer = cache(async () => {
             error: err,
         };
     }
-});
+};

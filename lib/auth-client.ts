@@ -11,7 +11,8 @@ export const authClient = createAuthClient({
     plugins: [inferAdditionalFields({
         user: {
             role: {
-                type: "string"
+                type: "string",
+                input: true
             },
             subscription: {
                 type: "string",

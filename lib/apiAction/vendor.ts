@@ -1,4 +1,4 @@
-import { CustomerOrder, MenuItem } from "@/types/dashboard";
+import { CustomerOrder, DashboardUser, MenuItem } from "@/types/dashboard";
 import { apiRequest } from "./fetchHelper";
 
 /*============= vendor api action =============*/
@@ -74,6 +74,14 @@ export const getCusomerOrdersForVendor = async (status: string, vendorId?: strin
   const result = await apiRequest<CustomerOrder[]>(`/orderItems?id=${vendorId}&status=${status}`,)
     return result;
 }
+
+//get vendor subscription and isBlocked field 
+export const getVendorSubscription = async (vendorId?: string | undefined) => {
+  const result = await apiRequest<DashboardUser>(`/vendor/sub-and-block?vendorId=${vendorId}`)
+    
+  return result;
+}
+
 
 
 

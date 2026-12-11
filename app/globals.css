@@ -54,6 +54,7 @@
     --color-border-dark: rgba(244, 245, 236, 0.14);
     --color-placeholder-border: rgba(244, 245, 236, 0.18);
     --color-link: #B5B9A8;
+    --color-premium: #DAA520;
 }
 
 * {

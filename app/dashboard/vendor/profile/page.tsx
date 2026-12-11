@@ -1,11 +1,6 @@
 "use client"
 import Link from "next/link"
-import {
-  Crown,
-  Mail,
-  Store,
-  UserRound,
-} from "lucide-react"
+import { Crown, Mail, Store, UserRound } from "lucide-react"
 
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
@@ -20,11 +15,10 @@ export default function ProfilePage() {
   const { data: session, isPending } = useSession()
   const user = session?.user
 
-    if (isPending || !user) return null
+  if (isPending || !user) return null
 
   const isVendor = user?.role === "vendor"
   const isPremium = user?.subscription === "premium"
-
 
   return (
     <main
@@ -106,7 +100,6 @@ export default function ProfilePage() {
           </div>
         </section>
 
-
         {/* Vendor Subscription */}
         {isVendor && (
           <section className="space-y-4">
@@ -145,14 +138,14 @@ export default function ProfilePage() {
                     {isPremium && (
                       <Crown
                         size={25}
-                        style={{ color: "var(--color-primary)" }}
+                        style={{ color: "var(--color-premium)" }}
                       />
                     )}
                   </div>
 
                   <p
                     className="max-w-md text-sm"
-                    style={{ color: "var(--color-text-on-dark)" }}
+                    style={{ color: "var(--color-premium)" }}
                   >
                     {isPremium
                       ? "Enjoy your premium membership and grow your pizza business with PizzaHub."
@@ -161,9 +154,9 @@ export default function ProfilePage() {
                 </div>
 
                 <Badge
-                  className="w-fit capitalize"
+                  className="w-fit px-3 py-4 text-[16px] font-bold tracking-wider capitalize uppercase"
                   style={{
-                    backgroundColor: "var(--color-primary)",
+                    backgroundColor: "var(--color-premium)",
                     color: "var(--color-bg)",
                   }}
                 >
@@ -200,8 +193,8 @@ export default function ProfilePage() {
             Manage your PizzaHub account securely.
           </p>
 
-        {/* sign out btn */}
-        <SignOutBtn/>
+          {/* sign out btn */}
+          <SignOutBtn />
         </section>
       </div>
     </main>

@@ -27,19 +27,29 @@ import {
   Pizza,
 } from "lucide-react"
 import { Separator } from "@base-ui/react"
-import { createMenuItem } from "@/lib/apiAction/vendor"
+import { createMenuItem, getVendorSubscription } from "@/lib/apiAction/vendor"
 import { useSessionClient } from "@/lib/currentUserSession/useSessionClient"
 
 const categories = ["Pizza", "Burger", "Pasta", "Sides", "Dessert", "Drinks"]
 
 export default function AddMenuItem() {
   const router = useRouter(),
-    [busy, setBusy] = useState(false)
+    [busy, setBusy] = useState(false),
+     [isPro, setPro] = useState(false);
 
   // session
   const { user } = useSessionClient()
 
+  async function LoadUser() {
+    const res = await getVendorSubscription(user?.id)
+    if(res.subscription === "premium" && !res.isBlocked){
+      setPro(true);
+    }
+  }
+
   const categoryRef = useRef<HTMLInputElement>(null)
+
+  // verify how many item
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -78,7 +88,7 @@ export default function AddMenuItem() {
         vendorId: user?.id,
         vendorEmail: user?.email,
         active: true,
-        createdAt: new Date()
+        createdAt: new Date(),
       }
 
       console.log(itemsData)

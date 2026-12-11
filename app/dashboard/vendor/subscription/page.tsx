@@ -10,43 +10,54 @@ import { formatCurrency, formatDate } from "@/lib/dashboard-utils"
 import toast from "react-hot-toast"
 import { getErrorMessage } from "@/lib/dashboard-utils"
 import type { Transaction } from "@/types/dashboard"
+import { getVendorSubscription } from "@/lib/apiAction/vendor"
+import { useSessionClient } from "@/lib/currentUserSession/useSessionClient"
 
 export default function SubscriptionPage() {
-  const [current, setCurrent] = useState("free"),
-    [currentPlan, setCurrentPlan] = useState("free"),
-    [transactions, setTransactions] = useState<Transaction[]>([]),
-    [busy, setBusy] = useState("")
-//   useEffect(() => {
-//     getVendorTransactions()
-//       .then((x) => {
-//         setTransactions(x.transactions)
-//         setCurrent(x.subscription || "free")
-//         setCurrentPlan(x.subscriptionPlan || "free")
-//       })
-//       .catch((error: unknown) => toast.error(getErrorMessage(error)))
-//   }, [])
-//   async function upgrade(plan: string) {
-//     setBusy(plan)
-//     try {
-//       const result = await createCheckoutSession(plan)
-//       window.location.href = result.url
-//     } catch (e: unknown) {
-//       toast.error(getErrorMessage(e))
-//     } finally {
-//       setBusy("")
-//     }
-//   }
+  const [currentPlan, setCurrentPlan] = useState("free"),
+    [transactions, setTransactions] = useState<Transaction[]>([])
+
+  const { user } = useSessionClient()
+
+  useEffect(() => {
+    try {
+      async function LoadUser() {
+        const res = await getVendorSubscription(user?.id)
+        console.log(res)
+        if (res.subscription === "premium") {
+          setCurrentPlan("pro")
+        }
+      }
+
+      LoadUser()
+    } catch (error: unknown) {
+      toast.error(getErrorMessage(error))
+    }
+  }, [user])
+
+
+  //   async function upgrade(plan: string) {
+  //     setBusy(plan)
+  //     try {
+  //       const result = await createCheckoutSession(plan)
+  //       window.location.href = result.url
+  //     } catch (e: unknown) {
+  //       toast.error(getErrorMessage(e))
+  //     } finally {
+  //       setBusy("")
+  //     }
+  //   }
   return (
     <div>
       <PageHeader
         title="Subscription"
         description="Choose a plan that helps your kitchen grow."
       />
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 gap-10 max-md:grid-cols-1">
         {subscriptionPlans.map((p) => (
           <Card
             key={p.name}
-            className={`rounded-2xl border-[var(--color-divider)] bg-[var(--color-card)] ${currentPlan === p.name.toLowerCase() ? "ring-2 ring-[var(--color-primary)]" : ""}`}
+            className={`rounded-2xl border-[var(--color-divider)] bg-[var(--color-card)] ${currentPlan === p.name.toLowerCase() ? "ring-2 ring-[var(--color-premium)]" : ""}`}
           >
             <CardContent className="p-5">
               <div className="flex items-center justify-between">
@@ -72,21 +83,27 @@ export default function SubscriptionPage() {
                   </li>
                 ))}
               </ul>
-              <Button
-                disabled={
-                  currentPlan === p.name.toLowerCase() ||
-                  busy !== "" ||
-                  p.price === 0
-                }
-                // onClick={() => upgrade(p.name.toLowerCase())}
-                className="w-full cursor-pointer bg-[var(--color-primary)] text-[var(--color-text-on-primary)]"
-              >
-                {currentPlan === p.name.toLowerCase()
-                  ? "Current plan"
-                  : busy === p.name.toLowerCase()
-                    ? "Redirecting..."
-                    : "Upgrade"}
-              </Button>
+              {p.checkout ? (
+                currentPlan !== "pro" ? (
+                  <form action="/api/checkout_sessions" method="POST">
+                    <section>
+                      <button
+                        type="submit"
+                        role="link"
+                        className="rounded-[10px] bg-[var(--color-primary)] px-4 py-3 font-bold tracking-wider text-amber-100 shadow-sm shadow-amber-300 hover:-translate-y-1 active:translate-0"
+                      >
+                        Checkout
+                      </button>
+                    </section>
+                  </form>
+                ) : (
+                  <span className="text-[18px] font-bold tracking-wider text-[var(--color-premium)] uppercase">
+                    Premium User
+                  </span>
+                )
+              ) : (
+                <></>
+              )}
             </CardContent>
           </Card>
         ))}
@@ -135,4 +152,3 @@ export default function SubscriptionPage() {
     </div>
   )
 }
-

@@ -7,24 +7,16 @@ export const subscriptionPlans = [
       "Standard listing",
       "Basic order management",
     ],
+    checkout: false
   },
   {
-    name: "Basic",
-    price: 499,
+    name: "Pro",
+    price: 20,
     features: [
       "Up to 25 menu items",
       "Improved listing visibility",
       "Order insights",
     ],
-  },
-  {
-    name: "Pro",
-    price: 999,
-    features: [
-      "Unlimited menu items",
-      "Featured homepage placement",
-      "Premium badge",
-      "Promotional benefits",
-    ],
+    checkout: true
   },
 ] as const
