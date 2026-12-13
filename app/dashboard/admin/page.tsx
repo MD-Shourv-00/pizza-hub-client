@@ -18,8 +18,16 @@ import { formatCurrency, formatDate } from "@/lib/dashboard-utils"
 import toast from "react-hot-toast"
 import { getErrorMessage } from "@/lib/dashboard-utils"
 import type { AdminOverview, Transaction } from "@/types/dashboard"
+import { getAdminOverview } from "@/lib/apiAction/admin"
 export default function AdminOverview() {
   const [data, setData] = useState<AdminOverview | null>(null)
+
+  useEffect(() => {
+    getAdminOverview()
+      .then(setData)
+      .catch((error: unknown) => toast.error(getErrorMessage(error)))
+  }, [])
+
   return (
     <div>
       <PageHeader

@@ -17,6 +17,9 @@ import EmptyState from "@/components/dashboard/EmptyState"
 import toast from "react-hot-toast"
 import { getErrorMessage } from "@/lib/dashboard-utils"
 import type { CustomerOrder } from "@/types/dashboard"
+import { getVendorOverview } from "@/lib/apiAction/vendor"
+import { updateOrderStatus } from "@/lib/apiAction/customer"
+import { useSessionClient } from "@/lib/currentUserSession/useSessionClient"
 
 export default function VendorOverview() {
   const [data, setData] = useState<Awaited<
@@ -24,29 +27,37 @@ export default function VendorOverview() {
   > | null>(null)
   
   const [error, setError] = useState("")
+  const { user } = useSessionClient()
 
   async function load() {
+    if (!user) return // wait until session is ready
     try {
-      setData(await getVendorOverview())
+      setData(await getVendorOverview(user.id))
     } catch (e: unknown) {
       setError(getErrorMessage(e))
     }
   }
   useEffect(() => {
     load()
-  }, [])
-  async function decision(id: string, d: "accept" | "reject") {
+  }, [user])
+  // vendor accepts / rejects / delivers an order
+  async function decision(
+    id: string,
+    action: "accepted" | "rejected" | "delivered"
+  ) {
     try {
-      await decideOrder(id, d)
-      toast.success(`Order ${d}ed`)
+      await updateOrderStatus({ newStatus: action }, id)
+      toast.success(`Order ${action}`)
       load()
     } catch (e: unknown) {
       toast.error(getErrorMessage(e))
     }
   }
+
+  // update order status (ready for OrderCard onStatus)
   async function status(id: string, s: string) {
     try {
-      await updateOrderStatus(id, s)
+      await updateOrderStatus({ newStatus: s }, id)
       toast.success("Order status updated")
       load()
     } catch (e: unknown) {

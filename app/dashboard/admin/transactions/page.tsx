@@ -8,6 +8,7 @@ import StatusBadge from "@/components/dashboard/StatusBadge";
 import { formatCurrency, formatDate, getErrorMessage } from "@/lib/dashboard-utils";
 import toast from "react-hot-toast";
 import type { Transaction } from "@/types/dashboard";
+import { getAdminTransactions } from "@/lib/apiAction/admin";
 
 const statusOptions = ["all", "pending", "paid", "failed", "refunded"].map((value) => ({
   value,
@@ -35,7 +36,7 @@ export default function Transactions() {
       if (plan !== "all") params.set("plan", plan);
       if (from) params.set("from", from);
       if (to) params.set("to", to);
-      // setData(await getAdminTransactions(`?${params.toString()}`));
+      setData(await getAdminTransactions(params.toString()));
     } catch (error: unknown) {
       toast.error(getErrorMessage(error));
     }
@@ -57,7 +58,6 @@ export default function Transactions() {
       <section className="space-y-5 rounded-2xl border border-[var(--color-divider)] bg-[var(--color-card)] p-5 max-md:p-4">
         <div className="grid gap-5">
           <FilterTabs label="Payment status" options={statusOptions} value={status} onChange={setStatus} />
-          <FilterTabs label="Subscription plan" options={planOptions} value={plan} onChange={setPlan} />
         </div>
         <div className="flex flex-wrap items-end gap-3 border-t border-[var(--color-divider)] pt-4">
           <div>

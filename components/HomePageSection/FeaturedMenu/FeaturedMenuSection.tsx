@@ -27,6 +27,7 @@ export function FeaturedMenuSection() {
 
     loadData()
   }, [])
+  
   return (
     <section className="bg-[var(--color-bg)] py-24 max-md:py-16">
       <div className="max-w-container mx-auto container px-6 max-sm:px-4">

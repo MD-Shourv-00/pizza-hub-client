@@ -34,7 +34,8 @@ export default function ManageMenuItems() {
   useEffect(() => {
     async function loadData() {
       try {
-        const result = await getVendorMenuItem(status, query)
+        const result = await getVendorMenuItem(status, query, undefined)
+        console.log(result)
         setItems(result)
       } catch (error: unknown) {
         toast.error(getErrorMessage(error))

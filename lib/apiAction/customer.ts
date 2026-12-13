@@ -19,3 +19,12 @@ export const updateOrderStatus = async (updatedOrder: {newStatus: string}, order
     return result;
 }
 
+// overview data for customer dashboard
+export const getCustomerOverview = async (customerId?: string | undefined) => {
+    const result = await apiRequest<{
+        stats: { total: number; pending: number; accepted: number; rejected: number };
+        latestOrder: CustomerOrder | null;
+    }>(`/customer-overview?customerId=${customerId}`)
+    return result;
+}
+

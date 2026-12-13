@@ -7,7 +7,7 @@ export const getSessionServer = async () => {
     try {
         const sessionData = await auth.api.getSession({
             headers: await headers(),
-        });
+        },);
 
         if (!sessionData) {
             return {

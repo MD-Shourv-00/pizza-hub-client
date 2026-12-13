@@ -15,7 +15,5 @@ export default async function DashboardLayout({
 
   const user = session.user as DashboardUser
 
-  if (user.isBlocked) redirect("/login?blocked=1")
-
   return <DashboardFrame user={user}>{children}</DashboardFrame>
 }

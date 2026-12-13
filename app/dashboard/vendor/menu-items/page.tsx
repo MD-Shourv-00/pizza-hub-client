@@ -19,6 +19,7 @@ import toast from "react-hot-toast"
 import type { MenuItem } from "@/types/dashboard"
 import Image from "next/image"
 import EditMenuItemDialog from "./component/EditMenuItemDialog"
+import { useSessionClient } from "@/lib/currentUserSession/useSessionClient"
 
 const statusOptions = [
   "all",
@@ -36,19 +37,24 @@ export default function VendorMenuItems() {
   const [status, setStatus] = useState("all")
   const [query, setQuery] = useState("")
 
+  const { user, isLoading } = useSessionClient();
+
+  
   useEffect(() => {
     async function loadData() {
       try {
-        const result = await getVendorMenuItem(status, query)
+        const result = await getVendorMenuItem(status, query, user?.id)
         setItems(result)
       } catch (error: unknown) {
         toast.error(getErrorMessage(error))
       }
     }
-
+    
     loadData()
-  }, [status, query])
-
+  }, [status, query, user, isLoading])
+  
+  if(isLoading) return null;
+  ;
   //handle Availablity
   async function availability(item: MenuItem) {
     try {

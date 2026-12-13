@@ -69,15 +69,15 @@ export default function AddMenuItem() {
       const file = data.image as File
 
       //filter premium user
-         const counter = await countVendorMenuItem(user?.id)
-         console.log("total menuItem", counter)
+      const counter = await countVendorMenuItem(user?.id)
+      console.log("total menuItem", counter)
 
-         if (counter > 3) {
-           if (!isPro) {
-             router.push("/dashboard/vendor/subscription")
-           }
-         }
-
+      if (counter > 3) {
+        if (!isPro) {
+          router.push("/dashboard/vendor/subscription")
+          return;
+        }
+      }
       //check file and file size
       if (!file || !file.size) throw new Error("Please select an image file.")
 

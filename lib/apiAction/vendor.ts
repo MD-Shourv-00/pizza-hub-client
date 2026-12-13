@@ -18,13 +18,13 @@ export async function createMenuItem(data: TypeOfItemsData) {
   return result;
 }
 
-export async function getVendorMenuItem(status: string, query: string) {
+export async function getVendorMenuItem(status: string, query: string, vendorId: string | undefined) {
   const params = new URLSearchParams({
     status, 
-    query
+    query,
   }).toString();
 
-  const result = await apiRequest<MenuItem[]>(`/menuItems?${params}`);
+  const result = await apiRequest<MenuItem[]>(`/menuItems?${params}&vendorId=${vendorId}`);
 
   return result;
 }
@@ -86,6 +86,22 @@ export const getVendorSubscription = async (vendorId?: string | undefined) => {
 export const countVendorMenuItem = async (vendorId?: string | undefined) => {
   const result = await apiRequest<number>(`/count-my-menuItems?vendorId=${vendorId}`)
     
+  return result;
+}
+
+// overview data for vendor dashboard
+export const getVendorOverview = async (vendorId?: string | undefined) => {
+  const result = await apiRequest<{
+    subscription: string;
+    stats: {
+      totalItems: number;
+      activeItems: number;
+      pendingOrders: number;
+      acceptedOrders: number;
+    };
+    todayOrders: CustomerOrder[];
+  }>(`/vendor-overview?vendorId=${vendorId}`)
+
   return result;
 }
 

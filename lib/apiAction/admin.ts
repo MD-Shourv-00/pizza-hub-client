@@ -1,4 +1,4 @@
-import { AdminUser } from "@/types/dashboard";
+import { AdminOverview, AdminUser, Transaction } from "@/types/dashboard";
 import { apiRequest } from "./fetchHelper";
 
 export async function updateItemsStatus(id: string, nextStatus: "approved" | "rejected") {
@@ -14,6 +14,22 @@ export async function updateItemsStatus(id: string, nextStatus: "approved" | "re
 export async function getAllUsers(paramsString: string) {
   console.log(paramsString);
   const result = await apiRequest<AdminUser[]>(`/all-user?${paramsString}`);
+
+  return result;
+}
+
+// get all transactions for admin dashboard
+export async function getAdminTransactions(paramsString: string) {
+  const result = await apiRequest<{ transactions: Transaction[]; totalRevenue: number }>(
+    `/all-transactions?${paramsString}`
+  );
+
+  return result;
+}
+
+// overview data (stats + recent transactions) for admin dashboard
+export async function getAdminOverview() {
+  const result = await apiRequest<AdminOverview>("/admin-overview");
 
   return result;
 }
