@@ -82,6 +82,13 @@ export const getVendorSubscription = async (vendorId?: string | undefined) => {
   return result;
 }
 
+// count vendor created menu item by vendor id
+export const countVendorMenuItem = async (vendorId?: string | undefined) => {
+  const result = await apiRequest<number>(`/count-my-menuItems?vendorId=${vendorId}`)
+    
+  return result;
+}
+
 
 
 

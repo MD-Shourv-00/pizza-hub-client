@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import PageHeader from "@/components/dashboard/PageHeader"
 import { Card, CardContent } from "@/components/ui/card"
@@ -27,7 +27,11 @@ import {
   Pizza,
 } from "lucide-react"
 import { Separator } from "@base-ui/react"
-import { createMenuItem, getVendorSubscription } from "@/lib/apiAction/vendor"
+import {
+  countVendorMenuItem,
+  createMenuItem,
+  getVendorSubscription,
+} from "@/lib/apiAction/vendor"
 import { useSessionClient } from "@/lib/currentUserSession/useSessionClient"
 
 const categories = ["Pizza", "Burger", "Pasta", "Sides", "Dessert", "Drinks"]
@@ -35,17 +39,20 @@ const categories = ["Pizza", "Burger", "Pasta", "Sides", "Dessert", "Drinks"]
 export default function AddMenuItem() {
   const router = useRouter(),
     [busy, setBusy] = useState(false),
-     [isPro, setPro] = useState(false);
+    [isPro, setIsPro] = useState(false)
 
   // session
   const { user } = useSessionClient()
 
-  async function LoadUser() {
-    const res = await getVendorSubscription(user?.id)
-    if(res.subscription === "premium" && !res.isBlocked){
-      setPro(true);
+  useEffect(() => {
+    async function LoadUser() {
+      const res = await getVendorSubscription(user?.id)
+      if (res.subscription === "premium") {
+        setIsPro(true)
+      }
     }
-  }
+    LoadUser()
+  }, [user])
 
   const categoryRef = useRef<HTMLInputElement>(null)
 
@@ -60,6 +67,16 @@ export default function AddMenuItem() {
       const data = Object.fromEntries(fd.entries())
 
       const file = data.image as File
+
+      //filter premium user
+         const counter = await countVendorMenuItem(user?.id)
+         console.log("total menuItem", counter)
+
+         if (counter > 3) {
+           if (!isPro) {
+             router.push("/dashboard/vendor/subscription")
+           }
+         }
 
       //check file and file size
       if (!file || !file.size) throw new Error("Please select an image file.")
