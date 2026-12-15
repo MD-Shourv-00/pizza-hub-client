@@ -25,7 +25,7 @@ export function PizzaCard({ item }: { item: MenuItem }) {
           {item.category}
         </p>
         <div className="flex items-start justify-between gap-3">
-          <h3 className="font-heading text-xl font-bold text-[var(--color-ink)]">{item.name}</h3>
+          <h3 className="font-heading text-xl font-bold text-[var(--color-ink)]">{item.itemName}</h3>
           <span className="flex shrink-0 items-center gap-1 text-xs font-semibold text-[var(--color-ink)]">
             <Star size={13} className="fill-[var(--color-primary)] text-[var(--color-primary)]" />
             4.5

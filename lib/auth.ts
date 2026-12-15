@@ -14,6 +14,13 @@ export const auth = betterAuth({
         client,
     }),
     user: {
+        // lets the profile dialog change the signed-in user's email
+        changeEmail: {
+            enabled: true,
+            // this project has no email provider, so accounts that have not
+            // completed email verification (the default here) are updated at once
+            updateEmailWithoutVerification: true,
+        },
         additionalFields: {
             role: {
                 type: "string",

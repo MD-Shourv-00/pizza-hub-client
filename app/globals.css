@@ -24,6 +24,29 @@
     --color-placeholder-border: #f4f5ec;
     --color-link: #565A48;
 
+    /* ---------- Aliases (shadcn/ui tokens + app code) ----------
+       These were used across the app but never declared, so they fell back to
+       "unset" and ignored the theme. Keep them in sync with .dark below. */
+    --color-btn-hover: #b03d2b;
+    --color-background: #F4F5EC;
+    --color-foreground: #141810;
+    --color-text: #141810;
+    --color-surface: #EAECE0;
+    --color-muted-foreground: #565A48;
+    --color-card-foreground: #141810;
+    --color-popover: #FFFFFF;
+    --color-popover-foreground: #141810;
+    --color-primary-foreground: #FFFFFF;
+    --color-secondary: #EAECE0;
+    --color-secondary-foreground: #141810;
+    --color-muted: #EAECE0;
+    --color-accent: #EAECE0;
+    --color-accent-foreground: #141810;
+    --color-destructive: #DC2626;
+    --color-border: rgba(20, 24, 16, 0.12);
+    --color-input: rgba(20, 24, 16, 0.22);
+    --color-ring: #C94732;
+
     /* ---------- Fonts ---------- */
     --font-heading: var(--font-bricolage), system-ui, sans-serif;
     --font-body: var(--font-instrument), system-ui, sans-serif;
@@ -55,6 +78,26 @@
     --color-placeholder-border: rgba(244, 245, 236, 0.18);
     --color-link: #B5B9A8;
     --color-premium: #DAA520;
+
+    /* ---------- Aliases (shadcn/ui tokens + app code) ---------- */
+    --color-background: #171815;
+    --color-foreground: #F4F5EC;
+    --color-text: #F4F5EC;
+    --color-surface: #2c3028;
+    --color-muted-foreground: #B5B9A8;
+    --color-card-foreground: #F4F5EC;
+    --color-popover: #22241f;
+    --color-popover-foreground: #F4F5EC;
+    --color-primary-foreground: #FFFFFF;
+    --color-secondary: #2c3028;
+    --color-secondary-foreground: #F4F5EC;
+    --color-muted: #2c3028;
+    --color-accent: #2c3028;
+    --color-accent-foreground: #F4F5EC;
+    --color-destructive: #EF4444;
+    --color-border: rgba(244, 245, 236, 0.12);
+    --color-input: rgba(244, 245, 236, 0.18);
+    --color-ring: #E16A51;
 }
 
 * {

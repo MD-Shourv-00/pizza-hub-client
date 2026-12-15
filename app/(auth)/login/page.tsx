@@ -12,16 +12,23 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 
-import { UtensilsCrossed, Loader2, ArrowLeft } from "lucide-react"
+import { KeyRound, Loader2 } from "lucide-react"
 import Link from "next/link"
 import { signIn } from "@/lib/auth-client"
 import toast from "react-hot-toast"
 import { useRouter } from "next/navigation"
 import GoBackHomeBtn from "@/components/goBackhomeBtn"
 
+/** Demo accounts shown on the login screen so testers don't have to remember them. */
+const TEST_ACCOUNTS = [
+  { role: "Admin", email: "admin@gmail.com", password: "1q2w3e4r5t@Rabbi" },
+]
+
 export default function SignInPage() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
   const router = useRouter()
 
   const handleSignIn = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -63,13 +70,13 @@ export default function SignInPage() {
       // Redirect after successful sign-in
       router.push("/")
     } catch (err) {
-      setError(
+      const message =
         err instanceof Error
           ? err.message
           : "Something went wrong. Please try again."
-      )
 
-      toast.error(error)
+      setError(message)
+      toast.error(message)
     } finally {
       setLoading(false)
     }
@@ -102,6 +109,8 @@ export default function SignInPage() {
                 placeholder="you@example.com"
                 required
                 autoComplete="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
               />
             </div>
 
@@ -116,6 +125,8 @@ export default function SignInPage() {
                 minLength={6}
                 required
                 autoComplete="current-password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
               />
 
               <p className="text-xs text-[var(--color-muted-foreground)]">
@@ -158,6 +169,48 @@ export default function SignInPage() {
               </Link>
             </p>
           </form>
+
+          {/* Test credentials — development helper */}
+          <div className="mt-5 rounded-2xl border border-dashed border-[var(--color-divider)] bg-[var(--color-surface-elevated)] p-4">
+            <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
+              <KeyRound className="size-3.5" />
+              Test credentials
+            </p>
+
+            <div className="space-y-2">
+              {TEST_ACCOUNTS.map((account) => (
+                <div
+                  key={account.email}
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--color-divider)] bg-[var(--color-card)] px-3 py-2.5"
+                >
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold uppercase tracking-wide text-[var(--color-primary)]">
+                      {account.role}
+                    </p>
+                    <p className="truncate font-mono text-xs text-[var(--color-ink)]">
+                      {account.email}
+                    </p>
+                    <p className="truncate font-mono text-xs text-[var(--color-text-muted)]">
+                      {account.password}
+                    </p>
+                  </div>
+
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    className="cursor-pointer"
+                    onClick={() => {
+                      setEmail(account.email)
+                      setPassword(account.password)
+                    }}
+                  >
+                    Use
+                  </Button>
+                </div>
+              ))}
+            </div>
+          </div>
         </CardContent>
       </Card>
     </main>

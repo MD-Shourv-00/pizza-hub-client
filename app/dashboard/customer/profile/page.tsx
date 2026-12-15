@@ -1,14 +1,10 @@
 "use client"
-import Link from "next/link"
 import {
-  Crown,
   Mail,
-  Store,
   UserRound,
 } from "lucide-react"
 
 import { Avatar } from "@/components/ui/avatar"
-import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { useSession } from "@/lib/auth-client"
 import GoBackHomeBtn from "@/components/goBackhomeBtn"

@@ -11,7 +11,7 @@ import { getErrorMessage } from "@/lib/dashboard-utils"
 import type { CustomerOrder } from "@/types/dashboard"
 import { getCustomerOrders, updateOrderStatus } from "@/lib/apiAction/customer"
 import { useSessionClient } from "@/lib/currentUserSession/useSessionClient"
-import { useRouter } from "next/router"
+import { useRouter } from "next/navigation"
 
 const statusOptions = [
   "all",
@@ -33,22 +33,27 @@ export default function CustomerOrders() {
   const router = useRouter();
 
   useEffect(() => {
-    if(!isLoading && !user){
+    if (!isLoading && !user) {
       router.push("/login")
     }
   }, [user, isLoading, router])
 
+  const userId = user?.id
+
   useEffect(() => {
+    // wait for the session before asking the API for "my" orders
+    if (!userId) return
+
     async function load() {
       try {
-        const result = await getCustomerOrders(status, user?.id)
+        const result = await getCustomerOrders(status, userId)
         setOrders(result)
       } catch (error: unknown) {
         toast.error(getErrorMessage(error))
       }
     }
     load()
-  }, [status, user, router])
+  }, [status, userId])
 
   async function cancel(orderId: string) {
     try {

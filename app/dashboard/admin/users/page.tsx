@@ -19,8 +19,6 @@ import toast from "react-hot-toast"
 import { getErrorMessage } from "@/lib/dashboard-utils"
 import type { AdminUser, UserRole } from "@/types/dashboard"
 import { deleteUserAccount, getAllUsers, updateUserInfo } from "@/lib/apiAction/admin"
-import { deleteUser } from "@/lib/auth-client"
-import { auth } from "@/lib/auth"
 
 const roleFilters = ["all", "admin", "vendor", "customer"].map((value) => ({
   value,

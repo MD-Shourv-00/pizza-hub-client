@@ -1,4 +1,4 @@
-import express from "express"
+import express, { application } from "express"
 import cors from "cors"
 import "dotenv/config"
 import { MongoClient, ObjectId } from "mongodb"
@@ -19,7 +19,7 @@ const client = new MongoClient(process.env.MONGODB_CONNECTION_URI)
 export async function connectToMongoDB() {
   try {
     await client.connect()
-console.log("You successfully connected to MongoDB!")       
+    console.log("You successfully connected to MongoDB!")
     return client
   } catch (err) {
     console.dir(err)
@@ -32,6 +32,96 @@ const menuItems = db.collection("menuItems")
 const orders = db.collection("orders")
 const users = db.collection("user")
 const payment = db.collection("payment")
+const session = db.collection("session")
+
+// authenticate the request -> returns { user } or { error }
+async function authenticate(req) {
+  const authToken = req.headers.authorization
+
+  if (!authToken || !authToken.startsWith("Bearer ")) {
+    return { error: "Unauthorized: Token missing" }
+  }
+
+  const token = authToken.split(" ")[1]
+  if (!token) {
+    return { error: "Unauthorized: Token missing" }
+  }
+
+  const authSession = await session.findOne({ token })
+  if (!authSession) {
+    return { error: "Invalid or expired session" }
+  }
+
+  const user = await users.findOne({
+    _id: new ObjectId(authSession.userId),
+  })
+  if (!user) {
+    return { error: "Invalid or expired session" }
+  }
+
+  return { user }
+}
+
+// any logged in user
+const verifyToken = async (req, res, next) => {
+  try {
+    const { user, error } = await authenticate(req)
+
+    if (error) {
+      return res.status(401).send({ success: false, message: error })
+    }
+
+    req.user = user
+    next()
+  } catch (error) {
+    return res.status(401).send({
+      success: false,
+      message: "Session verification failed",
+    })
+  }
+}
+
+// role based guard -> verifyRole("admin") or verifyRole("vendor", "admin")
+const verifyRole =
+  (...allowedRoles) =>
+  async (req, res, next) => {
+    try {
+      let user = req.user
+
+      // no user yet -> verify the token first
+      if (!user) {
+        const result = await authenticate(req)
+
+        if (result.error) {
+          return res.status(401).send({
+            success: false,
+            message: result.error,
+          })
+        }
+
+        user = result.user
+        req.user = user
+      }
+
+      if (!allowedRoles.includes(user.role)) {
+        return res.status(403).send({
+          success: false,
+          message: `Forbidden: ${allowedRoles.join(" or ")} role required`,
+        })
+      }
+
+      next()
+    } catch (error) {
+      return res.status(401).send({
+        success: false,
+        message: "Session verification failed",
+      })
+    }
+  }
+
+const verifyAdmin = verifyRole("admin")
+const verifyVendor = verifyRole("vendor")
+const verifyCustomer = verifyRole("customer")
 
 app.get("/", (req, res) => {
   res.send("welcome to pizza hub server......")
@@ -47,8 +137,8 @@ app.get("/menuItems/:id", async (req, res) => {
   res.send(result)
 })
 
-//orderCreat api
-app.post("/orderItems", async (req, res) => {
+//orderCreat api (only customer can order)
+app.post("/orderItems", verifyCustomer, async (req, res) => {
   const orderData = req.body
 
   const result = await orders.insertOne(orderData)
@@ -76,25 +166,29 @@ app.get("/all-menuItems", async (req, res) => {
   res.send(result)
 })
 
-//update order status
-app.patch("/orderItemsNewStatus", async (req, res) => {
-  const { orderId } = req.query
-  const updatedOrder = req.body
+//update order status (customer cancel / vendor accept-reject)
+app.patch(
+  "/orderItemsNewStatus",
+  verifyRole("customer", "vendor"),
+  async (req, res) => {
+    const { orderId } = req.query
+    const updatedOrder = req.body
 
-  const result = await orders.updateOne(
-    { _id: new ObjectId(orderId) },
-    {
-      $set: {
-        status: updatedOrder.newStatus,
-      },
-    }
-  )
+    const result = await orders.updateOne(
+      { _id: new ObjectId(orderId) },
+      {
+        $set: {
+          status: updatedOrder.newStatus,
+        },
+      }
+    )
 
-  res.send(result)
-})
+    res.send(result)
+  }
+)
 
-//payment collection
-app.post("/payment/checkout-verify", async (req, res) => {
+//payment collection (vendor buys premium)
+app.post("/payment/checkout-verify", verifyVendor, async (req, res) => {
   const { session_id } = req.body
 
   if (!session_id) {
@@ -138,7 +232,9 @@ app.post("/payment/checkout-verify", async (req, res) => {
     const result = await payment.insertOne(paymentData)
 
     // update vendor subscription field
-    const query = { _id: new ObjectId(metadata.vendorId) }
+    const query = {
+      _id: new ObjectId(metadata.vendorId),
+    }
 
     const updatedField = {
       $set: {
@@ -159,8 +255,23 @@ app.post("/payment/checkout-verify", async (req, res) => {
 })
 
 // get subscription field for vendor
-app.get("/vendor/sub-and-block", async (req, res) => {
+// any logged in user can read their own subscription / isBlocked status,
+// admins can read anyone's (the proxy needs this to block every role)
+app.get("/vendor/sub-and-block", verifyToken, async (req, res) => {
   const { vendorId } = req.query
+
+  if (!vendorId) {
+    return res
+      .status(400)
+      .send({ success: false, message: "vendorId is required" })
+  }
+
+  if (req.user.role !== "admin" && String(req.user._id) !== String(vendorId)) {
+    return res.status(403).send({
+      success: false,
+      message: "Forbidden: you can only view your own subscription status",
+    })
+  }
 
   const result = await users.findOne(
     { _id: new ObjectId(vendorId) },
@@ -172,14 +283,14 @@ app.get("/vendor/sub-and-block", async (req, res) => {
 
 /*========= api for vendor ========*/
 
-app.post("/menuItems", async (req, res) => {
+app.post("/menuItems", verifyVendor, async (req, res) => {
   const data = await req.body
   const result = await menuItems.insertOne(data)
   res.send(result)
 })
 
-// get menuItems for all.
-app.get("/menuItems", async (req, res) => {
+// get menuItems for vendor and admin both.
+app.get("/menuItems", verifyRole("vendor", "admin"), async (req, res) => {
   const { status, query, vendorId } = req.query
 
   const filter = {}
@@ -206,7 +317,7 @@ app.get("/menuItems", async (req, res) => {
   res.send(result)
 })
 
-app.get("/count-my-menuItems", async (req, res) => {
+app.get("/count-my-menuItems", verifyVendor, async (req, res) => {
   const { vendorId } = req.query
 
   console.log(vendorId)
@@ -219,7 +330,7 @@ app.get("/count-my-menuItems", async (req, res) => {
 })
 
 // patch for menu item available or not
-app.patch("/menuItems", async (req, res) => {
+app.patch("/menuItems", verifyVendor, async (req, res) => {
   const { id, isActive } = req.body
 
   const query = {
@@ -237,7 +348,7 @@ app.patch("/menuItems", async (req, res) => {
 })
 
 // delete menu Item (access: vendor + admin)
-app.delete("/menuItems", async (req, res) => {
+app.delete("/menuItems", verifyRole("vendor", "admin"), async (req, res) => {
   const { id, vendorEmail } = req.query
 
   const query = {
@@ -250,7 +361,7 @@ app.delete("/menuItems", async (req, res) => {
 })
 
 // patch for update some value of menu Item by vendor
-app.patch("/updateMenuItems", async (req, res) => {
+app.patch("/updateMenuItems", verifyVendor, async (req, res) => {
   const { id } = req.query
   const updatedData = req.body
 
@@ -268,7 +379,7 @@ app.patch("/updateMenuItems", async (req, res) => {
 })
 
 // overview data for vendor dashboard
-app.get("/vendor-overview", async (req, res) => {
+app.get("/vendor-overview", verifyVendor, async (req, res) => {
   const { vendorId } = req.query
 
   if (!vendorId || !ObjectId.isValid(vendorId)) {
@@ -283,7 +394,9 @@ app.get("/vendor-overview", async (req, res) => {
   )
 
   // menu item counts
-  const totalItems = await menuItems.countDocuments({ vendorId })
+  const totalItems = await menuItems.countDocuments({
+    vendorId,
+  })
   const activeItems = await menuItems.countDocuments({
     vendorId,
     active: true,
@@ -315,13 +428,18 @@ app.get("/vendor-overview", async (req, res) => {
 
   res.send({
     subscription: vendor?.subscription || "free",
-    stats: { totalItems, activeItems, pendingOrders, acceptedOrders },
+    stats: {
+      totalItems,
+      activeItems,
+      pendingOrders,
+      acceptedOrders,
+    },
     todayOrders,
   })
 })
 
 /*========== api for admin ==========*/
-app.patch("/menuItemsUpdateStatus", async (req, res) => {
+app.patch("/menuItemsUpdateStatus", verifyAdmin, async (req, res) => {
   const { nextStatus } = req.body
 
   const query = {
@@ -339,7 +457,7 @@ app.patch("/menuItemsUpdateStatus", async (req, res) => {
 })
 
 // get all user of pizza-hub
-app.get("/all-user", async (req, res) => {
+app.get("/all-user", verifyAdmin, async (req, res) => {
   const { role, q } = req.query
 
   const filter = {}
@@ -401,7 +519,7 @@ function mapTransaction(doc) {
 }
 
 // get all transactions (payment records) for admin dashboard
-app.get("/all-transactions", async (req, res) => {
+app.get("/all-transactions", verifyAdmin, async (req, res) => {
   const { status, plan, from, to } = req.query
 
   const filter = {}
@@ -430,8 +548,10 @@ app.get("/all-transactions", async (req, res) => {
 
   if (from || to) {
     const range = {}
-    if (from) range.$gte = Math.floor(new Date(from).setUTCHours(0, 0, 0, 0) / 1000)
-    if (to) range.$lte = Math.floor(new Date(to).setUTCHours(23, 59, 59, 999) / 1000)
+    if (from)
+      range.$gte = Math.floor(new Date(from).setUTCHours(0, 0, 0, 0) / 1000)
+    if (to)
+      range.$lte = Math.floor(new Date(to).setUTCHours(23, 59, 59, 999) / 1000)
     filter["payment_intent.created"] = range
   }
 
@@ -449,11 +569,15 @@ app.get("/all-transactions", async (req, res) => {
 })
 
 // overview data for admin dashboard (stats + recent transactions)
-app.get("/admin-overview", async (req, res) => {
+app.get("/admin-overview", verifyAdmin, async (req, res) => {
   // count users
   const totalUsers = await users.countDocuments()
-  const totalVendors = await users.countDocuments({ role: "vendor" })
-  const totalCustomers = await users.countDocuments({ role: "customer" })
+  const totalVendors = await users.countDocuments({
+    role: "vendor",
+  })
+  const totalCustomers = await users.countDocuments({
+    role: "customer",
+  })
 
   // count menu items
   const totalMenuItems = await menuItems.countDocuments()
@@ -481,8 +605,8 @@ app.get("/admin-overview", async (req, res) => {
   })
 })
 
-//update users field
-app.patch("/update-user", async (req, res) => {
+//update users field (admin only)
+app.patch("/update-user", verifyAdmin, async (req, res) => {
   const { id } = req.query
   const { updatedField } = req.body
 
@@ -494,8 +618,8 @@ app.patch("/update-user", async (req, res) => {
   res.send(result)
 })
 
-// delete account
-app.delete("/delete-user", async (req, res) => {
+// delete account (admin only)
+app.delete("/delete-user", verifyAdmin, async (req, res) => {
   const { id } = req.query
 
   const result = await users.deleteOne({
@@ -506,13 +630,16 @@ app.delete("/delete-user", async (req, res) => {
 })
 
 /*========== api for customer ==========*/
-app.get("/orderItems", async (req, res) => {
-  const { status, customerId } = req.query
+app.get("/orderItems", verifyRole("customer", "vendor"), async (req, res) => {
+  const { status, id, customerId } = req.query
 
   const filter = {}
 
+  // customers fetch their own orders, vendors fetch orders placed on their menu
   if (customerId) {
-    filter._id = new ObjectId(customerId)
+    filter.customerId = customerId
+  } else if (id) {
+    filter.vendorId = id
   }
   if (status !== "all") {
     filter.status = status
@@ -523,7 +650,7 @@ app.get("/orderItems", async (req, res) => {
 })
 
 // overview data for customer dashboard
-app.get("/customer-overview", async (req, res) => {
+app.get("/customer-overview", verifyCustomer, async (req, res) => {
   const { customerId } = req.query
 
   if (!customerId) {
@@ -532,10 +659,21 @@ app.get("/customer-overview", async (req, res) => {
   }
 
   // order counts
-  const total = await orders.countDocuments({ customerId })
-  const pending = await orders.countDocuments({ customerId, status: "pending" })
-  const accepted = await orders.countDocuments({ customerId, status: "accepted" })
-  const rejected = await orders.countDocuments({ customerId, status: "rejected" })
+  const total = await orders.countDocuments({
+    customerId,
+  })
+  const pending = await orders.countDocuments({
+    customerId,
+    status: "pending",
+  })
+  const accepted = await orders.countDocuments({
+    customerId,
+    status: "accepted",
+  })
+  const rejected = await orders.countDocuments({
+    customerId,
+    status: "rejected",
+  })
 
   // latest order (newest first)
   const latest = await orders
