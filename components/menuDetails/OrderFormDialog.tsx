@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { useRouter } from "next/navigation"
+import { redirect, useRouter } from "next/navigation"
 import {
   Dialog,
   DialogContent,
@@ -64,6 +64,13 @@ const OrderFormDialog = ({
   //use session
   const { user, isLoading } = useSessionClient()
   if (isLoading || !user) return null
+
+  if(user.role !== "customer"){
+  router.push("/");
+  toast.error("You are not customer.");
+  return null;
+  }
+
 
   // Calculate total price
   const calculateTotalPrice = (price: number) => {

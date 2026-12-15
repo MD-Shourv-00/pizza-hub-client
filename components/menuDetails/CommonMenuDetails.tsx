@@ -9,7 +9,6 @@ import { getSessionServer } from "@/lib/currentUserSession/getSessionServer"
 
 const CommonMenuDetails = async ({
   id,
-  orderBtn,
 }: {
   id: string
   orderBtn?: boolean
@@ -22,7 +21,6 @@ const CommonMenuDetails = async ({
 
   if (!user) redirect("/login");
 
-  console.log(orderBtn)
 
   return (
     <main className="min-h-screen bg-[var(--color-bg)] px-6 pt-28 pb-20 max-sm:px-4">
@@ -69,7 +67,7 @@ const CommonMenuDetails = async ({
           </div>
         </article>
       </div>
-      {orderBtn && !(user?.role === "vendor" || user?.role === "admin") && (
+      {!(user?.role === "vendor" || user?.role === "admin") && (
         <div className="mt-5 flex justify-center">
           {" "}
           <OrderFormDialog

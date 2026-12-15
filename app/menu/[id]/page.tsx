@@ -7,9 +7,8 @@ type Props = {
   }>
 }
 
-export default async function MenuItemPage({ params, searchParams }: Props) {
+export default async function MenuItemPage({ params }: Props) {
   const { id } = await params
-  const { orderBtn } = await searchParams
 
-  return <CommonMenuDetails id={id} orderBtn={!!orderBtn} />
+  return <CommonMenuDetails id={id} />
 }
