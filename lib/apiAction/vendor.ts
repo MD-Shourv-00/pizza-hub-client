@@ -24,6 +24,8 @@ export async function getVendorMenuItem(status: string, query: string, vendorId:
     query,
   }).toString();
 
+  console.log(vendorId)
+
   const result = await apiRequest<MenuItem[]>(`/menuItems?${params}&vendorId=${vendorId}`);
 
   return result;

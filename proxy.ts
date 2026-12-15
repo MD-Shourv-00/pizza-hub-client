@@ -19,11 +19,20 @@ export async function proxy(request: NextRequest) {
     }
 
     //get latest isblocked field of loged in user
-    const freshUser = await getVendorSubscription(user.id);
+    let isBlocked = Boolean(user.isBlocked);
 
+    if (user.id) {
+        try {
+            const freshUser = await getVendorSubscription(user.id);
+            isBlocked = Boolean(freshUser?.isBlocked ?? isBlocked);
+        } catch (err) {
+            // never let a status lookup break routing; fall back to the session value
+            console.error("[proxy] failed to refresh user status:", err);
+        }
+    }
 
     // Blocked user
-    if (freshUser.isBlocked) {
+    if (isBlocked) {
         return NextResponse.redirect(
             new URL("/block-user", request.url)
         );

@@ -61,16 +61,6 @@ export default function VendorOrders() {
     }
   }
 
-  async function change(id: string, nextStatus: string) {
-    try {
-      await updateOrderStatus(id, nextStatus)
-      toast.success("Status updated")
-      await load()
-    } catch (error: unknown) {
-      toast.error(getErrorMessage(error))
-    }
-  }
-
   return (
     <div className="space-y-6">
       <PageHeader
